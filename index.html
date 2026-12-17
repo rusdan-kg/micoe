@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Micoe R290 · MMHP22D1 — шпаргалка теплового насоса</title>
+<meta name="description" content="Шпаргалка Micoe MMHP22D1: лимит сети 5/10 кВт, ток по частотам, паспортная таблица, кривые, журнал замеров, тариф, параметры, ошибки, обслуживание.">
+<meta name="theme-color" content="#070c14">
+<meta name="color-scheme" content="dark">
+<meta name="format-detection" content="telephone=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Micoe R290">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070c14'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%2322d3ee' stroke-width='4'/%3E%3Cpath d='M32 15v34M15 32h34' stroke='%23ff9f1c' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%23070c14'/%3E%3Ccircle cx='90' cy='90' r='48' fill='none' stroke='%2322d3ee' stroke-width='11'/%3E%3Cpath d='M90 42v96M42 90h96' stroke='%23ff9f1c' stroke-width='11'/%3E%3C/svg%3E">
+<style>
+:root{
+ --bg:#070c14;--s1:#0d1927;--s2:#132438;--s3:#0a131f;
+ --ln:rgba(125,211,252,.15);--ln2:rgba(125,211,252,.32);
+ --ink:#e8f1fa;--dim:#a9bdd0;--mute:#7e94aa;
+ --cold:#22d3ee;--frost:#7dd3fc;--hot:#ff9f1c;--ember:#ff6b35;--blue:#4c8dff;
+ --acid:#a3e635;--mag:#ff4fa3;--vio:#a78bfa;--ok:#34d399;--warn:#ffb020;--bad:#ff5c5c;
+ --acc:var(--cold);--r:14px;--hdr:64px;
+ --pad:max(14px,env(safe-area-inset-left,0px));
+ --f:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+ --fm:ui-monospace,"SF Mono","Cascadia Mono","Roboto Mono",Menlo,Consolas,monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+*{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:calc(var(--hdr) + 10px)}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.55 var(--f);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;overflow-x:hidden;
+ background-image:radial-gradient(900px 500px at 10% -5%,rgba(34,211,238,.10),transparent 70%),radial-gradient(800px 500px at 95% 0%,rgba(255,159,28,.08),transparent 70%);background-repeat:no-repeat}
+h1,h2,h3{line-height:1.15;letter-spacing:-.01em}
+a{color:var(--frost)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--cold);outline-offset:2px}
+.mono,.num{font-family:var(--fm);font-variant-numeric:tabular-nums}
+.wrap{width:100%;max-width:1240px;margin:0 auto;padding-left:var(--pad);padding-right:max(14px,env(safe-area-inset-right,0px))}
+[hidden]{display:none!important}
+
+/* ---------- шапка ---------- */
+.hdr{position:sticky;top:0;z-index:50;background:rgba(7,12,20,.92);border-bottom:1px solid var(--ln);padding-top:env(safe-area-inset-top,0px)}
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.hdr{background:rgba(7,12,20,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}}
+.hrow{display:flex;align-items:center;gap:12px;min-height:56px}
+.brand{display:flex;align-items:center;gap:10px;flex:0 0 auto;text-decoration:none;color:var(--ink)}
+.logo{width:30px;height:30px;border-radius:9px;background:conic-gradient(from 200deg,var(--cold),var(--blue),var(--mag),var(--hot),var(--cold));display:grid;place-items:center}
+.logo i{width:20px;height:20px;border-radius:6px;background:var(--bg);display:grid;place-items:center;font:800 10px var(--f);font-style:normal;color:var(--frost)}
+.brand b{font-size:15px;display:block;line-height:1.1}
+.brand small{font-size:11px;color:var(--mute)}
+.nav{display:flex;gap:2px;overflow-x:auto;flex:1 1 auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:6px 0}
+.nav::-webkit-scrollbar{display:none}
+.nav a{padding:7px 11px;border-radius:9px;font-size:13px;font-weight:600;color:var(--dim);text-decoration:none;white-space:nowrap}
+.nav a:hover{color:var(--ink);background:rgba(125,211,252,.08)}
+.nav a.on{color:#04121a;background:var(--frost)}
+.clock{display:flex;align-items:center;gap:8px;flex:0 0 auto;padding:6px 10px;border-radius:10px;border:1px solid var(--ln2);background:var(--s1);font-size:12.5px;white-space:nowrap;margin-left:auto}
+.clock b{font-family:var(--fm);font-size:14px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--ok);flex:0 0 auto}
+.dot.peak{background:var(--bad)}
+
+/* ---------- секции ---------- */
+section{padding:44px 0 8px}
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;margin-bottom:16px}
+.kick{font-size:11.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--acc)}
+h2{font-size:clamp(22px,3.2vw,32px);margin-top:4px}
+.sub{color:var(--dim);max-width:76ch;margin-top:6px;font-size:14.5px}
+h1{font-size:clamp(30px,5.5vw,56px);line-height:1.02}
+h1 em{font-style:normal;color:var(--hot)}
+.lead{color:var(--dim);max-width:64ch;margin-top:10px}
+
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.g-wide{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.card{background:linear-gradient(160deg,var(--s2),var(--s1));border:1px solid var(--ln);border-radius:var(--r);padding:16px;min-width:0;position:relative}
+.card::before{content:"";position:absolute;left:14px;right:14px;top:0;height:2px;border-radius:2px;background:var(--acc);opacity:.7}
+.card h3{font-size:16px;margin-bottom:4px}
+.cap{font-size:12.5px;color:var(--mute);margin-bottom:12px}
+.note{font-size:13px;color:var(--dim);margin-top:12px;padding-left:11px;border-left:2px solid var(--ln2)}
+.note b{color:var(--ink)}
+.mt{margin-top:14px}
+
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border:1px solid currentColor;vertical-align:middle;white-space:nowrap}
+.b-man{color:var(--frost)}.b-meas{color:var(--acid)}.b-est{color:var(--warn)}.b-bad{color:var(--bad)}.b-ok{color:var(--ok)}
+
+.specs{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.spec{padding:7px 12px;border-radius:11px;border:1px solid var(--ln);background:var(--s3)}
+.spec b{display:block;font-family:var(--fm);font-size:16px;color:var(--frost)}
+.spec span{font-size:11px;color:var(--mute)}
+
+.rules{list-style:none;display:grid;gap:8px;counter-reset:r}
+.rules li{display:flex;gap:11px;padding:10px 12px;border-radius:11px;background:var(--s3);border:1px solid var(--ln);font-size:13.5px;counter-increment:r}
+.rules li::before{content:counter(r);flex:0 0 26px;height:26px;border-radius:8px;display:grid;place-items:center;font-weight:800;font-size:13px;background:var(--acc);color:#04121a}
+.rules b{color:var(--ink)}
+
+/* ---------- данные / значения ---------- */
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:13.5px}
+.kv dt{color:var(--mute)}
+.kv dd{font-family:var(--fm);text-align:right;overflow-wrap:anywhere}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,132px),1fr));gap:9px}
+.kpi{background:var(--s3);border:1px solid var(--ln);border-radius:12px;padding:9px 11px;min-width:0}
+.kpi span{display:block;font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.kpi b{display:block;font-family:var(--fm);font-size:clamp(18px,2.4vw,22px);color:var(--frost);line-height:1.25;overflow-wrap:anywhere}
+.kpi b small{font-size:12px;color:var(--dim);font-weight:400}
+.kpi em{display:block;font-style:normal;font-size:11.5px;color:var(--mute)}
+.c-hot b{color:var(--hot)}.c-acid b{color:var(--acid)}.c-mag b{color:var(--mag)}.c-bad b{color:var(--bad)}.c-ok b{color:var(--ok)}.c-warn b{color:var(--warn)}
+
+.budget{margin-top:12px;background:var(--s3);border:1px solid var(--ln);border-radius:12px;padding:11px 13px}
+.bbar{height:22px;border-radius:7px;background:rgba(125,211,252,.08);display:flex;overflow:hidden;border:1px solid var(--ln);margin:7px 0}
+.bbar i{display:block;height:100%;transition:width .3s}
+.bp{background:linear-gradient(90deg,#0e7490,var(--cold))}.bo{background:linear-gradient(90deg,#7c5a12,var(--hot))}
+.bx{background:repeating-linear-gradient(45deg,var(--bad) 0 6px,#7f1d1d 6px 12px)}
+.blg{display:flex;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;font-size:12.5px;color:var(--dim)}
+.blg b{font-family:var(--fm);color:var(--ink)}
+
+.warns{display:grid;gap:7px;margin-top:12px}
+.w{padding:8px 12px;border-radius:10px;font-size:13px;border:1px solid}
+.w-bad{color:#ffd9d9;border-color:rgba(255,92,92,.5);background:rgba(255,92,92,.11)}
+.w-warn{color:#ffeac4;border-color:rgba(255,176,32,.45);background:rgba(255,176,32,.10)}
+.w-ok{color:#d3fbe9;border-color:rgba(52,211,153,.42);background:rgba(52,211,153,.09)}
+.w-info{color:#d8ebff;border-color:rgba(76,141,255,.42);background:rgba(76,141,255,.10)}
+
+/* ---------- контролы ---------- */
+.ctls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:4px 20px}
+.ctl{display:block;padding:6px 0}
+.cl{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px;color:var(--dim);font-weight:600;margin-bottom:4px}
+.cv{color:var(--frost);font-family:var(--fm);font-size:13.5px;white-space:nowrap}
+.hint{display:block;font-size:11.5px;color:var(--mute);margin-top:2px}
+.ctl.off{opacity:.45}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:30px;background:transparent;display:block;touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(90deg,#0e7490,var(--cold) 45%,var(--hot) 80%,var(--ember))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-8px;border-radius:50%;background:#fff;border:3px solid var(--cold);box-shadow:0 0 0 4px rgba(34,211,238,.18)}
+input[type=range]::-moz-range-track{height:6px;border-radius:6px;background:linear-gradient(90deg,#0e7490,var(--cold) 45%,var(--hot) 80%,var(--ember))}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--cold)}
+select,input[type=text],input[type=number],input[type=date],input[type=time],input[type=search]{width:100%;min-height:42px;padding:8px 11px;border-radius:10px;border:1px solid var(--ln2);background:var(--s3);color:var(--ink);font-size:16px;-webkit-appearance:none;appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--frost) 50%),linear-gradient(135deg,var(--frost) 50%,transparent 50%);background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:30px}
+input[type=date],input[type=time]{min-width:0}
+select:focus,input:focus{outline:none;border-color:var(--cold);box-shadow:0 0 0 3px rgba(34,211,238,.18)}
+.tog{display:flex;align-items:center;gap:10px;padding:8px 0;cursor:pointer;min-height:42px}
+.tog .cl{flex:1;margin:0}
+.tog input{position:absolute;opacity:0;width:1px;height:1px}
+.sw{width:44px;height:26px;border-radius:99px;background:rgba(125,211,252,.14);border:1px solid var(--ln2);position:relative;flex:0 0 auto;transition:background .2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--mute);transition:left .2s,background .2s}
+.tog input:checked+.sw{background:var(--cold);border-color:transparent}
+.tog input:checked+.sw::after{left:21px;background:#04121a}
+.tog input:focus-visible+.sw{outline:2px solid var(--cold);outline-offset:2px}
+
+.btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{min-height:40px;padding:8px 14px;border-radius:10px;border:1px solid var(--ln2);background:var(--s2);font-weight:700;font-size:13.5px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn:hover{border-color:var(--cold)}
+.btn:active{transform:scale(.98)}
+.btn.pri{background:var(--cold);border-color:transparent;color:#04121a}
+.btn.ghost{background:transparent}
+.btn.sm{min-height:34px;padding:5px 11px;font-size:12.5px}
+.btn.danger{color:var(--bad);border-color:rgba(255,92,92,.45)}
+.chip{min-height:36px;padding:6px 12px;border-radius:999px;border:1px solid var(--ln2);background:var(--s3);font-size:12.5px;font-weight:600;color:var(--dim);white-space:nowrap}
+.chip:hover{color:var(--ink);border-color:var(--acc)}
+.chip.on{background:var(--acc);color:#04121a;border-color:transparent}
+.seg{display:flex;flex-wrap:wrap;gap:4px;background:var(--s3);padding:4px;border-radius:11px;border:1px solid var(--ln)}
+.seg button{flex:1 1 auto;min-height:34px;padding:6px 10px;border:0;background:transparent;border-radius:8px;font-size:12.5px;font-weight:700;color:var(--dim)}
+.seg button.on{background:var(--acc);color:#04121a}
+
+details.more{margin-top:10px;border:1px solid var(--ln);border-radius:12px;background:var(--s3)}
+details.more>summary{cursor:pointer;padding:10px 13px;font-weight:700;font-size:13.5px;color:var(--frost);list-style:none;min-height:42px;display:flex;align-items:center}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::before{content:"▸";margin-right:8px;transition:transform .2s}
+details.more[open]>summary::before{transform:rotate(90deg)}
+details.more>.in{padding:2px 13px 13px}
+
+/* ---------- таблицы ---------- */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px;border:1px solid var(--ln)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th{background:#10223a;padding:9px 10px;text-align:left;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--frost);border-bottom:1px solid var(--ln2);white-space:nowrap;font-weight:700}
+td{padding:8px 10px;border-bottom:1px solid rgba(125,211,252,.08);color:var(--dim);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.num{color:var(--ink);white-space:nowrap}
+td.wrap{min-width:180px}
+tr.hl td{background:rgba(163,230,53,.07)}
+tr.cur td{background:rgba(34,211,238,.10)}
+.bad{color:var(--bad)!important;font-weight:700}
+.okc{color:var(--ok)!important}
+
+.matrix{border-collapse:separate;border-spacing:3px}
+.matrix th{background:transparent;border:0;text-align:center;color:var(--dim);font-size:11px;padding:4px;text-transform:none;letter-spacing:0}
+.matrix th i{display:block;font-style:normal;font-size:9.5px;color:var(--warn)}
+.matrix td{text-align:center;border-radius:8px;padding:10px 4px;font-family:var(--fm);font-weight:700;font-size:13.5px;color:#04121a;cursor:pointer;border:2px solid transparent;min-width:46px}
+.matrix td:hover,.matrix td.hi{border-color:#fff}
+.matrix td.rh{background:transparent;color:var(--frost);cursor:default;border:0;white-space:nowrap}
+
+/* ---------- графики ---------- */
+.chart{position:relative;height:290px}
+.chart canvas{display:block;width:100%;height:100%;touch-action:pan-y}
+.chart.sm{height:240px}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.lg{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:8px;border:1px solid var(--ln);background:var(--s3);font-size:12px;font-weight:600;color:var(--dim);min-height:30px}
+.lg.off{opacity:.4}
+.lg i{width:14px;height:3px;border-radius:2px;display:block}
+.tip{position:absolute;pointer-events:none;padding:8px 11px;border-radius:10px;background:rgba(4,10,18,.96);border:1px solid var(--ln2);font-size:12px;line-height:1.55;opacity:0;transition:opacity .12s;z-index:3;white-space:nowrap;box-shadow:0 10px 28px rgba(0,0,0,.55)}
+
+/* ---------- ошибки ---------- */
+.errs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:9px}
+.err{padding:11px 13px;border-radius:12px;background:var(--s3);border:1px solid var(--ln)}
+.err .c{font-family:var(--fm);font-weight:700;font-size:16px;color:var(--bad)}
+.err .c small{font-family:var(--f);font-size:10.5px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;margin-left:8px}
+.err .t{font-weight:700;font-size:13.5px;margin:2px 0 3px}
+.err .a{font-size:13px;color:var(--dim)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.toolbar input[type=search]{flex:1 1 220px;max-width:340px}
+
+/* ---------- чек-лист ---------- */
+.todo{display:grid;gap:7px}
+.ti{display:flex;align-items:flex-start;gap:11px;padding:10px 12px;border-radius:11px;background:var(--s3);border:1px solid var(--ln);cursor:pointer;text-align:left;width:100%;color:var(--ink)}
+.ti .bx{width:22px;height:22px;flex:0 0 auto;border-radius:7px;border:2px solid var(--ln2);display:grid;place-items:center;font-size:13px;color:transparent}
+.ti.done .bx{background:var(--ok);border-color:var(--ok);color:#04140d}
+.ti.done .tx{text-decoration:line-through;color:var(--mute)}
+.ti .per{display:block;font-size:10.5px;color:var(--acc);text-transform:uppercase;letter-spacing:.07em;font-weight:700}
+.ti .tx{font-size:13.5px}
+
+/* ---------- журнал ---------- */
+.jt td{white-space:nowrap}
+.jt td.nt{white-space:normal;min-width:200px;max-width:340px}
+.jt tbody tr{cursor:pointer}
+.jt tbody tr:hover td{background:rgba(34,211,238,.06)}
+
+/* ---------- панель редактора, тосты ---------- */
+.scrim{position:fixed;inset:0;background:rgba(3,7,13,.72);z-index:80;opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);z-index:90;background:linear-gradient(200deg,#12253a,#080f1a);border-left:1px solid var(--ln2);transform:translateX(102%);transition:transform .3s ease;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+ padding:18px max(18px,env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) 18px}
+.drawer.open{transform:none}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form label{display:block;font-size:12px;color:var(--mute)}
+.form label span{display:block;margin-bottom:4px}
+.form .full{grid-column:1/-1}
+.toasts{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:100;display:grid;gap:8px;width:min(520px,calc(100% - 24px))}
+.toast{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:12px;background:rgba(9,20,32,.97);border:1px solid var(--ln2);box-shadow:0 14px 40px rgba(0,0,0,.55);font-size:13.5px}
+.toast.ok{border-color:rgba(52,211,153,.5)}.toast.bad{border-color:rgba(255,92,92,.5)}
+
+footer{margin-top:40px;padding:30px 0 calc(30px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--ln);color:var(--mute);font-size:13px}
+footer h4{color:var(--dim);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+
+/* ---------- адаптив ---------- */
+@media (max-width:980px){
+ .g-wide{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+ body{font-size:15px}
+ .hrow{flex-wrap:wrap;gap:6px 10px;min-height:0;padding-top:8px}
+ .nav{order:3;flex-basis:100%;margin:0 calc(-1 * var(--pad));padding:4px var(--pad) 8px}
+ .brand small{display:none}
+ section{padding-top:30px}
+ .chart{height:240px}.chart.sm{height:210px}
+ .form{grid-template-columns:1fr}
+ .card{padding:14px}
+ /* таблицы-карточки */
+ .rt thead{display:none}
+ .rt,.rt tbody,.rt tr,.rt td{display:block;width:100%}
+ .rt tr{border-bottom:1px solid var(--ln2);padding:8px 2px}
+ .rt td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 10px;white-space:normal;text-align:right;min-width:0;max-width:none}
+ .rt td::before{content:attr(data-l);color:var(--mute);font-family:var(--f);font-size:12px;text-align:left;flex:0 0 auto}
+ .rt td.lead-cell{font-weight:700;color:var(--ink);font-size:14px;justify-content:flex-start}
+ .rt td.lead-cell::before{display:none}
+ .rt td.nt,.rt td.wrap{display:block;text-align:left}
+ .rt td.nt::before,.rt td.wrap::before{display:block;margin-bottom:2px}
+ .rt td:empty{display:none}
+ .tw.rtw{overflow:visible;border:0}
+}
+@media (max-width:420px){
+ .clock span.lbl{display:none}
+ .kpis{grid-template-columns:1fr 1fr}
+}
+@media (hover:none){.matrix td:hover{border-color:transparent}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{
+ @page{margin:12mm}
+ body{background:#fff;color:#000;font-size:11pt}
+ .hdr,.no-print,.toolbar,.toasts,.drawer,.scrim,.ctls,details.more,.btns,.legend,.seg,footer .btns{display:none!important}
+ .card{background:#fff;border:1px solid #bbb;break-inside:avoid}
+ .card::before{display:none}
+ .kpi,.spec,.rules li,.err,.ti,.budget{background:#fff;border-color:#ccc;color:#000}
+ h1,h2,h3,.kpi b,.spec b,td,td.num,.sub,.lead,.note,.cap,.err .a,.kv dd{color:#000!important}
+ h1 em{color:#000}
+ th{background:#eee;color:#000}
+ section{padding:12px 0;break-inside:auto}
+ .tw{overflow:visible;border-color:#bbb}
+ .chart{height:220px}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+ <div class="wrap hrow">
+  <a class="brand" href="#glavnoe"><span class="logo"><i>HP</i></span><span><b>Micoe R290</b><small>MMHP22D1 · шпаргалка v2.0</small></span></a>
+  <nav class="nav" id="nav" aria-label="Разделы">
+   <a href="#glavnoe">Главное</a><a href="#pult">Калькулятор</a><a href="#chastoty">Частоты</a><a href="#sutki">Сутки</a>
+   <a href="#pasport">Паспорт</a><a href="#krivye">Кривые</a><a href="#zhurnal">Журнал</a><a href="#tarif">Тариф</a>
+   <a href="#param">Параметры</a><a href="#oshibki">Ошибки</a><a href="#to">ТО</a>
+  </nav>
+  <div class="clock" id="clockChip" title="Лимит сети по текущему времени"><span class="dot" id="clockDot"></span><b id="clock">--:--</b><span class="lbl" id="clockLim">лимит</span></div>
+ </div>
+</header>
+
+<main>
+<!-- ===================== 1. ГЛАВНОЕ ===================== -->
+<section id="glavnoe" style="--acc:var(--hot)">
+ <div class="wrap">
+  <div class="grid g-wide">
+   <div>
+    <div class="kick">Однофазный · 22 кВт · R290</div>
+    <h1>Тепловой насос <em>Micoe R290</em></h1>
+    <p class="lead">Всё, что нужно под рукой: сколько насос берёт из сети на любой частоте, уложится ли он в лимит 5 / 10 кВт, как поднимать потолок без риска, что значат параметры и коды ошибок.</p>
+    <div class="specs">
+     <div class="spec"><b>7,5 кВт</b><span>макс. из сети</span></div>
+     <div class="spec"><b>35 А</b><span>макс. ток</span></div>
+     <div class="spec"><b>220–240 В</b><span>1 фаза, 50 Гц</span></div>
+     <div class="spec"><b>18,0 кВт</b><span>тепло +7 / 55 °C</span></div>
+     <div class="spec"><b>3,02</b><span>COP +7 / 55 °C</span></div>
+     <div class="spec"><b>3,72</b><span>SCOP, радиаторы</span></div>
+    </div>
+   </div>
+   <div class="card" style="--acc:var(--hot)">
+    <h3>Прямо сейчас</h3>
+    <div class="cap" id="nowCap">По часам устройства</div>
+    <dl class="kv" id="nowKv"></dl>
+    <div class="warns" id="nowAdvice"></div>
+   </div>
+  </div>
+
+  <div class="card mt" style="--acc:var(--cold)">
+   <h3>7 правил для вашего дома</h3>
+   <div class="cap">Выжимка из инструкции, замеров и ночи 17.12.2026</div>
+   <ol class="rules" id="rules"></ol>
+  </div>
+ </div>
+</section>
+
+<!-- ===================== 2. КАЛЬКУЛЯТОР ===================== -->
+<section id="pult" style="--acc:var(--cold)">
+ <div class="wrap">
+  <div class="sh"><div><div class="kick">01 · Калькулятор</div><h2>Ток, мощность и остаток лимита</h2>
+   <p class="sub">Задайте условия — расчёт по вашим замерам (регрессия журнала) с поправкой на погоду и температуру воды по паспортной таблице. <span class="badge b-est">оценка</span></p></div>
+   <div class="btns no-print" id="pultPresets"></div></div>
+  <div class="grid g-wide">
+   <div class="card">
+    <div class="kpis" id="kpis"></div>
+    <div class="budget">
+     <div class="blg"><b id="budTitle">Бюджет сети</b><span class="mono" id="budNow"></span></div>
+     <div class="bbar"><i class="bp" id="bP"></i><i class="bo" id="bO"></i><i class="bx" id="bX"></i></div>
+     <div class="blg"><span>Насос <b id="lgP"></b></span><span>Дом <b id="lgO"></b></span><span>Свободно <b id="lgF"></b></span></div>
+    </div>
+    <div class="warns" id="warns"></div>
+    <details class="more"><summary>Сравнить с паспортным максимумом</summary><div class="in"><div class="kpis" id="cmp"></div>
+     <div class="note">Паспорт — потолок агрегата при этой погоде и воде (полная отдача). На неполной частоте потребление меньше — это и считает калькулятор.</div></div></details>
+   </div>
+   <div class="card" style="--acc:var(--frost)">
+    <h3>Условия</h3>
+    <div class="cap">Значения сохраняются на этом устройстве</div>
+    <div class="ctls" id="pultCtl" style="grid-template-columns:1fr"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ===================== 3. ЧАСТОТЫ ===================== -->
+<section id="chastoty" style="--acc:var(--acid)">
+ <div class="wrap">
+  <div class="sh"><div><div class="kick">02 · Частота → ток</div><h2>Сколько можно и как поднимать потолок</h2>
+   <p class="sub">Единственная таблица пересчёта частоты в ток и остаток лимита. Строки с ● — реальные замеры, остальные — расчёт. Пересчитывается от условий калькулятора.</p></div></div>
+  <div class="grid g2">
+   <div class="card">
+    <h3>Таблица частот</h3><div class="cap" id="freqCap"></div>
+    <div class="tw rtw"><table class="rt" id="freqTable"></table></div>
+    <div class="note">Поднимайте P88 шагами <b>60 → 70 → 80 Гц</b>, в морозную ночь смотрите на пульте <b>№27</b> напряжение, <b>№28</b> ток, <b>№29</b> мощность. Ориентир при параллельной нагрузке дома — не больше ~25 А. Вентилятор P89 ставьте на 5 Гц выше P88. Выбивает автомат или напряжение ниже ~190 В — это предел ввода: дальше только увеличение мощности или ESS.</div>
+   </div>
+   <div class="card" style="--acc:var(--mag)">
+    <h3>Ток по частоте · ваши замеры</h3><div class="cap" id="fitCap"></div>
+    <div class="legend" id="fLegend"></div><div class="chart"><canvas id="fChart"></canvas></div>
+    <div class="note">Добавляйте в <a href="#zhurnal">журнал</a> замеры с током и напряжением — модель уточнится во всей шпаргалке. На одной частоте ток выше, когда вода горячее или на улице холоднее.</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ===================== 4. СУТКИ ===================== -->
+<section id="sutki" style="--acc:var(--blue)">
+ <div class="wrap">
+  <div class="sh"><div><div class="kick">03 · Лимит по времени</div><h2>Сутки под лимитом 5 / 10 кВт</h2>
+   <p class="sub">Лимит общий на все три фазы: насос (одна фаза) + всё остальное на двух других ≤ лимита. Модель суток показывает, удержит ли дом тепло при выбранных потолках. <span class="badge b-est">модель</span></p></div></div>
+  <div class="grid g2">
+   <div class="card">
+    <h3>Расписание лимитов</h3><div class="cap">Ток при 230 В</div>
+    <div class="tw rtw"><table class="rt" id="limTable"></table></div>
+    <div class="note">Тихий режим на пульте можно включать по таймеру: 07:00–09:00 и 18:00–22:00, в остальное время снять. Батарея ESS закрывает как раз эти 6 часов пика.</div>
+   </div>
+   <div class="card" style="--acc:var(--acid)">
+    <h3>Бытовая нагрузка в модели</h3><div class="cap">Добавляется к насосу, если включено «по расписанию»</div>
+    <div class="tw rtw"><table class="rt" id="profTable"></table></div>
+    <div class="note">Плиту, чайник, стирку и бойлер переносите в окна 10 кВт. Перед пиком прогрейте дом на 1–2 часа без ограничения.</div>
+   </div>
+  </div>
+
+  <div class="card mt">
+   <div class="sh" style="margin-bottom:8px"><h3>Модель суток</h3><div class="btns no-print" id="dayPresets"></div></div>
+   <div class="ctls" id="dayCtl"></div>
+   <details class="more"><summary>Параметры дома и прочее</summary><div class="in"><div class="ctls" id="dayAdv"></div></div></details>
+  </div>
+
+  <div class="grid g-wide mt">
+   <div class="card">
+    <div class="legend" id="dLegend"></div>
+    <div class="chart"><canvas id="dChart"></canvas></div>
+    <label class="ctl no-print"><span class="cl">Момент времени<b class="cv" id="dTime">00:00</b></span><input type="range" id="dScrub" min="0" max="287" value="0" aria-label="Время суток"></label>
+   </div>
+   <div class="card" style="--acc:var(--hot)">
+    <h3>В выбранный момент</h3><div class="cap" id="dMode">—</div>
+    <div class="kpis" id="dRead"></div>
+    <h3 class="mt">Итог за 24 часа</h3>
+    <div class="kpis" id="dSum" style="margin-top:8px"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ===================== 5. ПАСПОРТ ===================== -->
+<section id="pasport" style="--acc:var(--hot)">
+ <div class="wrap">
+  <div class="sh"><div><div class="kick">04 · Паспорт</div><h2>Потребление на максимальной отдаче</h2>
+   <p class="sub">Матрица и график — одни и те же 25 значений инструкции. Строки — улица, столбцы — вода на подаче. Нажмите на ячейку, чтобы перенести условия в калькулятор. <span class="badge b-man">инструкция</span></p></div>
+   <div class="seg no-print" id="mxMetric"></div></div>
+  <div class="grid g2">
+   <div class="card">
+    <h3 id="mxTitle">Матрица</h3><div class="cap">Колонка 50 °C — расчётная середина между 45 и 55 °C</div>
+    <div class="tw"><table class="matrix" id="matrix"></table></div>
+    <div class="note" id="mxNote"></div>
+   </div>
+   <div class="card" style="--acc:var(--frost)">
+    <h3 id="mxChTitle">График</h3><div class="cap">Белая точка — условия калькулятора</div>
+    <div class="legend" id="mLegend"></div><div class="chart"><canvas id="mChart"></canvas></div>
+   </div>
+  </div>
+  <div class="card mt" style="--acc:var(--vio)">
+   <h3>Как читать цифры</h3>
+   <div class="grid g3" style="margin-top:8px">
+    <div class="note" style="margin:0"><b>кВт</b> — сколько насос берёт из сети сейчас. Именно это число сравнивается с лимитом 5 / 10 кВт. Час на 5 кВт = 5 кВт·ч по счётчику.</div>
+    <div class="note" style="margin:0"><b>А</b> — ток в проводе; по нему выбирают автомат и кабель. кВт ≈ А × В / 1000, например 26 А × 220 В = 5,7 кВт.</div>
+    <div class="note" style="margin:0"><b>COP</b> — кВт тепла на 1 кВт из розетки. Электрокотёл — 1. Падает в мороз и при горячей воде: 60–65 °C в мороз — почти электрокотёл, такая вода нужна только бойлеру.</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ===================== 6. КРИВЫЕ ===================== -->
+<section id="krivye" style="--acc:var(--acid)">
+ <div class="wrap">
+  <div class="sh"><div><div class="kick">05 · Погодозависимость</div><h2>Кривые отопления HH1 · HH2 · HH5</h2>
+   <p class="sub">Для чугуна и биметалла — высокотемпературные кривые: держат воду 40–55 °C, сами поднимают её в мороз и опускают в оттепель. Это дешевле постоянных 51 °C. На пульте: 0 — выкл., 1–8 — HH1…HH8; HH4 и HH6 — экономичные ECO.</p></div>
+   <div class="btns no-print" id="curvePick"></div></div>
+  <div class="grid g-wide">
+   <div class="card"><div class="legend" id="cLegend"></div><div class="chart"><canvas id="cChart"></canvas></div></div>
+   <div class="card" style="--acc:var(--hot)">
+    <h3>При текущей погоде</h3><div class="cap" id="curveCap"></div>
+    <div class="kpis" id="curveNow"></div>
+    <div class="note"><b>Как выбрать:</b> начните с HH5; если в мороз холодно — HH2, потом HH1. Меняйте не чаще шага в 1–2 дня. При ручных 51 °C в доме было +24 °C — ближе всего HH2 (53 °C при −13 °C), HH5 даёт 48 °C.</div>
+    <details class="more"><summary>Таблица значений инструкции</summary><div class="in"><div class="tw"><table id="curveTable"></table></div></div></details>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ===================== 7. ЖУРНАЛ ===================== -->
+<section id="zhurnal" style="--acc:var(--mag)">
+ <div class="wrap">
+  <div class="sh"><div><div class="kick">06 · Ваши измерения</div><h2>Журнал замеров</h2>
+   <p class="sub">Стартовые строки — из вашего .xlsx (точные значения: 12,5 А / 228 В; в .docx округлено до 13 А / 225 В). Записи хранятся на этом устройстве. Нажмите на строку, чтобы изменить.</p></div>
+   <div class="btns no-print"><button class="btn pri" id="jAdd" type="button">+ Новый замер</button></div></div>
+  <div class="kpis" id="jStats" style="margin-bottom:12px"></div>
+  <div class="card">
+   <div class="toolbar no-print">
+    <input type="search" id="jSearch" placeholder="Поиск: дата, примечание, частота…" aria-label="Поиск по журналу">
+    <button class="btn sm ghost" id="jCsv" type="button">Экспорт CSV</button>
+    <button class="btn sm ghost" id="jImpBtn" type="button">Импорт CSV</button><input type="file" id="jImp" accept=".csv,text/csv" hidden>
+    <button class="btn sm ghost danger" id="jReset" type="button">Вернуть исходные</button>
+   </div>
+   <div class="tw rtw"><table class="rt jt" id="jTable"></table></div>
+   <div class="note">Остаток лимита считается по времени замера. EEV по инструкции 0–480 P — значение вне диапазона подсвечено красным: проверьте, тот ли параметр записан. Импорт понимает CSV из этой шпаргалки и из Excel (по заголовкам колонок).</div>
+  </div>
+ </div>
+</section>
+
+<!-- ===================== 8. ТАРИФ ===================== -->
+<section id="tarif" style="--acc:var(--vio)">
+ <div class="wrap">
+  <div class="sh"><div><div class="kick">07 · Деньги</div><h2>Стоимость отопления</h2>
+   <p class="sub">Двухставочный тариф: социальная норма и повышенная ставка сверх неё. Насос добавляет кВт·ч поверх бытового расхода, поэтому его цена — предельная ставка, а не средняя по квитанции. Ставки — <b>сверьте с квитанцией</b>: в КР их пересматривают, обычно с 1 мая.</p></div>
+   <span class="badge b-est">ставки нужно проверить</span></div>
+  <div class="grid g2">
+   <div class="card">
+    <h3>Тариф и расход</h3><div class="cap">Все поля редактируются</div>
+    <div class="form">
+     <label><span>Ставка в норме, сом/кВт·ч</span><input type="number" inputmode="decimal" step="0.01" min="0" data-t="t1"></label>
+     <label><span>Ставка сверх нормы, сом/кВт·ч</span><input type="number" inputmode="decimal" step="0.01" min="0" data-t="t2"></label>
+     <label><span>Соцнорма, кВт·ч/мес</span><input type="number" inputmode="numeric" step="10" min="0" data-t="norm"></label>
+     <label><span>Быт без насоса, кВт·ч/мес</span><input type="number" inputmode="numeric" step="10" min="0" data-t="base"></label>
+     <label><span>Расход насоса в сутки</span><select data-t="src"><option value="model">из модели суток</option><option value="manual">задать вручную</option></select></label>
+     <label><span>Насос, кВт·ч/сутки (вручную)</span><input type="number" inputmode="decimal" step="1" min="0" data-t="kwh"></label>
+     <label><span>Дней отопления в сезоне</span><input type="number" inputmode="numeric" step="5" min="0" data-t="days"></label>
+     <label><span>Средний COP сезона</span><input type="number" inputmode="decimal" step="0.05" min="1" data-t="scop"></label>
+    </div>
+    <div class="note">Значения по умолчанию взяты из прошлой версии шпаргалки (1,19 / 2,16 сом, норма 700 кВт·ч) и не проверены. Средний COP: паспортный SCOP 3,72; в мороз на радиаторах реально ближе к 2,5–3.</div>
+   </div>
+   <div class="card" style="--acc:var(--acid)">
+    <h3>Результат</h3><div class="cap" id="tCap"></div>
+    <div class="kpis" id="tOut"></div>
+    <details class="more"><summary>Нагрев бойлера ГВС</summary><div class="in">
+     <div class="ctls" id="dhwCtl"></div><div class="kpis mt" id="dhwOut"></div>
+     <div class="note">Пока греется бойлер, радиаторы тепла не получают (приоритет ГВС). В мороз грейте бак днём, в окно 09:00–18:00. Предел ГВС — 65 °C.</div>
+    </div></details>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ===================== 9. ПАРАМЕТРЫ ===================== -->
+<section id="param" style="--acc:var(--frost)">
+ <div class="wrap">
+  <div class="sh"><div><div class="kick">08 · Пульт</div><h2>Параметры и как читать пульт</h2>
+   <p class="sub">Заводские параметры на TFT-пульте открываются паролем <b class="mono">2345</b>. Меняйте только понимая смысл и записывайте старое значение.</p></div></div>
+  <div class="card">
+   <div class="toolbar no-print"><input type="search" id="pSearch" placeholder="Фильтр: P88, оттайка, ток…" aria-label="Фильтр параметров"></div>
+   <div class="tw rtw"><table class="rt" id="pTable"></table></div>
+  </div>
+  <div class="grid g2 mt">
+   <div class="card" style="--acc:var(--acid)"><h3>Как читать на практике</h3><div class="cap">Ориентиры — в инструкции норм нет <span class="badge b-est">оценка</span></div><ol class="rules" id="readTips"></ol></div>
+   <div class="card" style="--acc:var(--warn)"><h3>Где искать ограничение частоты</h3><div class="cap">Монтажники поставили 54 / 45 Гц вместо заводских 50 / 40</div><ol class="rules" id="capTips"></ol></div>
+  </div>
+ </div>
+</section>
+
+<!-- ===================== 10. ОШИБКИ ===================== -->
+<section id="oshibki" style="--acc:var(--bad)">
+ <div class="wrap">
+  <div class="sh"><div><div class="kick">09 · Диагностика</div><h2>Коды ошибок</h2>
+   <p class="sub">Чаще всего E03 — нет протока воды. Ошибки датчиков: провод → разъём → замена датчика. Перед работой внутри блока снимите питание; контур R290 — только сервис.</p></div></div>
+  <div class="toolbar no-print"><input type="search" id="eSearch" placeholder="Код или симптом: E03, напряжение, датчик…" aria-label="Поиск ошибки"><div class="btns" id="eCats"></div></div>
+  <div class="errs" id="eList"></div>
+  <details class="more mt" open><summary>Коды драйвера компрессора (пульт показывает поочерёдно при E88)</summary><div class="in">
+   <div class="cap">Частая причина — качество напряжения сети</div><div class="tw"><table id="pcTable"></table></div></div></details>
+ </div>
+</section>
+
+<!-- ===================== 11. ТО ===================== -->
+<section id="to" style="--acc:var(--ok)">
+ <div class="wrap">
+  <div class="sh"><div><div class="kick">10 · Обслуживание</div><h2>Регламент, гидравлика, электрика, безопасность</h2>
+   <p class="sub">Отметки чек-листа сохраняются на устройстве.</p></div>
+   <button class="btn ghost no-print" id="todoReset" type="button">Снять отметки</button></div>
+  <div class="grid g2">
+   <div class="card"><h3>Чек-лист</h3><div class="cap">Нажмите, чтобы отметить</div><div class="todo" id="todo"></div></div>
+   <div class="card" style="--acc:var(--bad)"><h3>Что нельзя забывать</h3><div class="cap">Риски</div><ol class="rules" id="safety"></ol></div>
+   <div class="card" style="--acc:var(--frost)"><h3>Гидравлика и пределы</h3><div class="cap">Паспорт MMHP22D1</div><dl class="kv" id="hydro"></dl></div>
+   <div class="card" style="--acc:var(--warn)"><h3>Электрика</h3><div class="cap">Инструкция + практика</div><dl class="kv" id="elec"></dl>
+    <div class="note">Номинал автомата в инструкции не указан. При токе до 35 А обычно ставят D40 — уточните у электрика.</div></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="grid g3">
+   <div><h4>Источники</h4>Engineering Manual R290 V1.1.3 (Jiangsu Micoe), разд. 1.1.2, 1.2.3, 2.5.2, 4.1–4.3; ваша шпаргалка .docx и журнал .xlsx за 17–18.12.2026.</div>
+   <div><h4>Метки</h4><span class="badge b-man">инструкция</span> паспорт · <span class="badge b-meas">замер</span> ваши измерения · <span class="badge b-est">оценка</span> расчёт, норм в инструкции нет.</div>
+   <div><h4>Данные</h4><span id="storeInfo">Хранятся только на этом устройстве.</span>
+    <div class="btns mt"><button class="btn sm" id="bkp" type="button">Резервная копия</button><button class="btn sm ghost" id="rst" type="button">Восстановить</button><input type="file" id="rstFile" accept=".json,application/json" hidden><button class="btn sm ghost" id="prn" type="button">Печать</button></div></div>
+  </div>
+ </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle"></aside>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* =====================================================================
+   ДАННЫЕ (инструкция, ваши файлы)
+   ===================================================================== */
+var MAN={t:[-20,-10,-7,2,7],w:[45,50,55,60,65],
+ kw:[[5.9,6.5,7.0,7.6,8.2],[6.1,6.7,7.3,7.9,8.5],[5.8,6.3,6.9,7.5,8.0],[5.2,5.7,6.2,6.7,7.3],[5.0,5.5,6.0,6.5,7.0]],
+ a:[[26,28,31,33,36],[27,29,32,34,37],[25,28,30,32,35],[23,25,27,29,32],[22,24,26,28,30]],
+ cop:[[1.63,1.49,1.37,1.22,1.09],[2.03,1.86,1.71,1.52,1.36],[2.31,2.12,1.95,1.73,1.55],[2.99,2.74,2.52,2.24,2.00],[3.58,3.28,3.02,2.68,2.39]]};
+var CT=[-25,-20,-15,-10,-5,0,5,10,15,20];
+var CUR={1:{n:"HH1",r:"50–55",v:[55,55,54,54,53,52,52,51,51,50],c:"#ff6b35"},
+ 2:{n:"HH2",r:"45–55",v:[55,54,54,52,51,50,49,47,46,45],c:"#ff9f1c"},
+ 5:{n:"HH5",r:"40–50",v:[50,49,49,47,46,45,44,42,41,40],c:"#a3e635"}};
+var SEED=[
+ {id:"s1",date:"2026-12-17",time:"",tout:-13,f:54,a:null,v:null,fan:45,sh:51,dhw:null,eev:null,note:"Ночь: потолок 54/45 Гц, вода 43 °C, дом остыл с 24 до 18 °C"},
+ {id:"s2",date:"2026-12-17",time:"",tout:null,f:45,a:12.5,v:228,fan:null,sh:null,dhw:null,eev:null,note:"Замер днём"},
+ {id:"s3",date:"2026-12-17",time:"",tout:null,f:70,a:26,v:220,fan:null,sh:null,dhw:null,eev:null,note:"Замер днём"},
+ {id:"s4",date:"2026-12-17",time:"16:53",tout:0,f:49,a:null,v:null,fan:45,sh:53,dhw:55,eev:273,note:"Ниже потолка 54 Гц; ток не снят"},
+ {id:"s5",date:"2026-12-18",time:"19:43",tout:-7,f:54,a:15.9,v:226,fan:45,sh:56,dhw:53,eev:727,note:""}];
+var RULES=[
+ "<b>Пик 07–09 и 18–22 — 5 кВт на весь дом</b> (сумма трёх фаз). Насос не выше ~54 Гц, плиту, чайник и бойлер не включать.",
+ "<b>Окна 10 кВт (09–18 и 22–07)</b> — можно работать на полную. Морозная ночь целиком в окне 10 кВт: ограничивать насос нужно только в пик.",
+ "<b>Прогревайте дом за 1–2 часа до 07:00 и 18:00</b> — запас тепла в стенах и воде помогает пережить пик.",
+ "<b>Каждые 10 °C воды ≈ 1 кВт из сети.</b> Кривая HH5 / HH2 выгоднее ручных 51 °C, которые при потолке не достигаются и держат компрессор на упоре.",
+ "<b>Бойлер ГВС грейте днём</b>: в режиме ГВС радиаторы тепла не получают.",
+ "<b>Потолок P88 поднимайте шагами 60 → 70 → 80 Гц</b>, проверяя №27 (напряжение не ниже ~190 В) и №28 (ток).",
+ "<b>Нет света — нет защиты от замерзания.</b> В мороз нужен резерв питания; печь держите наготове, пока ограничение не подобрано."];
+var LIMROWS=[["07:00–09:00",5,"≈ 22 А","Тихий режим (≈54 Гц), остальную нагрузку не включать"],["09:00–18:00",10,"≈ 43 А","Полная частота, бойлер ГВС, стирка"],
+ ["18:00–22:00",5,"≈ 22 А","Тихий режим (≈54 Гц), остальную нагрузку не включать"],["22:00–07:00",10,"≈ 43 А","Полная частота — самое холодное время"]];
+var PROF=[["00:00–07:00","база","холодильник, дежурное"],["07:00–08:30","+2,2 кВт","чайник, тостер — пик"],["13:00–14:00","+1,2 кВт","готовка"],
+ ["18:00–21:00","+2,6 кВт","плита, свет — пик"],["22:30–23:12","+1,0 кВт","стирка"]];
+var STEPS={60:"Нет ли просадки напряжения ниже ~190 В",70:"Вводной автомат не выбивает вместе с плитой или бойлером",80:"Держит ли дом 22–24 °C при −10…−15 °C"};
+var ERR=[["E01","Неправильное чередование фаз","Поменять местами две фазы (только 3-фазные модели)","power"],
+["E02","Нет фазы питания","Проверить автомат, клеммы, напряжение на вводе","power"],
+["E03","Нет протока воды","Насос, фильтр, краны, воздух; реле протока и его направление; хватает ли напора насоса","water"],
+["E04","Нет связи с удалённым модулем","Проверить кабель связи","comm"],
+["E05","Реле высокого давления","При отоплении чаще мал расход: фильтр, воздух, насос. Далее накипь в теплообменнике, перезаправка — сервис","water"],
+["E06","Реле низкого давления","Вентилятор и обледенение испарителя; утечка хладагента — сервис","ref"],
+["E09","Нет связи с проводным пультом","Кабель пульта и разъём на главной плате","comm"],
+["E11","Истёк срок использования","Нужен пароль запуска от продавца","comm"],
+["E12","Высокая температура нагнетания","Нехватка хладагента, засор или датчик — сервис","ref"],
+["E14","Датчик бака ГВС","Провод → разъём → замена","sensor"],["E15","Датчик воды на входе","Провод → разъём → замена","sensor"],
+["E16","Датчик теплообменника","Провод → разъём → замена","sensor"],["E18","Датчик нагнетания","Провод → разъём → замена","sensor"],
+["E20","Датчик в помещении","Провод → разъём → замена","sensor"],["E21","Датчик наружного воздуха","Провод → разъём → замена","sensor"],
+["E22","Датчик рециркуляции ГВС","Провод → разъём → замена","sensor"],
+["E23","Холодная вода на выходе при охлаждении","Мал расход воды, датчик, засор фреонового контура","water"],
+["E24","Датчик защиты от замерзания (фреон)","Провод → разъём → замена","sensor"],["E26","Датчик защиты от замерзания (вода)","Провод → разъём → замена","sensor"],
+["E27","Датчик воды на выходе","Провод → разъём → замена","sensor"],["E29 / E30","Датчик всасывания","Провод → разъём → замена","sensor"],
+["E31","Давление воды","Давление 1–3 бар, реле давления и его проводка","water"],
+["E32","Датчик воды на выходе T15","Мал расход воды или неисправен датчик","water"],
+["E33 / E34","Датчик высокого / низкого давления","Провод → разъём → замена","sensor"],
+["E37","Большая разница вход / выход","Мал расход (фильтр, воздух) или датчик стоит не на месте","water"],
+["E38","Неисправность вентилятора","Лёд или снег; далее плата или двигатель — сервис","ref"],
+["E42","Датчик змеевика охлаждения","Провод → разъём → замена","sensor"],
+["E44","Слишком холодно на улице","Штатная защита, снимется при потеплении","protect"],
+["E47 / E48 / E49","Датчики экономайзера","Провод → разъём → замена","sensor"],
+["E51","Высокое давление нагнетания","Как E05","ref"],["E52","Низкое давление всасывания","Как E06","ref"],
+["E55","Нет связи с платой расширения","Контакт и провод связи, далее платы — сервис","comm"],
+["E80","Ошибка питания","Однофазный агрегат видит трёхфазный сигнал — проверить подключение","power"],
+["E88","Защита инвертора компрессора","Пульт поочерёдно покажет код P (таблица ниже). Часто из-за напряжения сети","power"],
+["E94","Напряжение встроенного насоса","Ниже 165 В или выше 265 В; сырость на плате; неисправен насос","power"],
+["E96","Нет связи с платой компрессора","Питание платы, провод связи, влага на платах","comm"],
+["E98","Нет связи с платой вентилятора","Питание платы, провод связи, влага на платах","comm"],
+["EA1","Несовместимые модели в каскаде","Агрегаты разных серий в каскад не объединяются","comm"],
+["EA2–EA5","Датчики: коллектор / зона 2 / буфер / общая подача","Провод → разъём → замена","sensor"]];
+var ECATS=[["all","Все"],["water","Гидравлика"],["power","Питание"],["sensor","Датчики"],["comm","Связь"],["ref","Фреон · сервис"],["protect","Штатные"]];
+var PC=[["P1 / P33","Перегрев модуля IPM, останов"],["P2","Неисправность драйвера компрессора"],["P3 / P17","Перегрузка компрессора по току"],
+["P4","Обрыв фазы на входе"],["P5 / P37","Неисправность питания IPM"],["P6","Перегрев силовых компонентов"],["P7 / P38","Ошибка цепи предзаряда"],
+["P8 / P9","Пере- / пониженное напряжение шины DC"],["P10 / P11","Пониженное / повышенное напряжение сети — смотрите стабилизатор"],
+["P12 / P36","Ошибка измерения напряжения / тока"],["P13 / P15 / P16","Ошибки связи между платами"],["P14","Датчик радиатора платы"],
+["P18","Защита по ослаблению поля"],["P19 / P20","Перегрев IPM / PFC (предупреждение)"],["P21","Перегрузка входа AC по току"],["P22 / P39","Ошибка EEPROM"],
+["P26","Ограничение частоты из-за низкого напряжения"],["P34 / P35","Обрыв фазы компрессора / перегрузка"],["P40","Повышенное входное напряжение"],
+["P41 / P42 / P43","Микроэлектроника / тип компрессора / перегрузка по току"]];
+var PRM=[["P88","Потолок компрессора в тихом режиме","50 Гц (20–70)","У вас 54 — меняли монтажники. Главный рычаг мощности"],
+["P89","Потолок вентилятора в тихом режиме","40 Гц (20–60)","У вас 45. Держать на 5 Гц выше P88"],
+["P179 / P180","Мощный режим: прибавка частоты","+15 Гц за шаг, потолок +5 Гц",""],
+["P26","Гистерезис отопления","0 = авто (2–5 °C)","На сколько остынет вода до повторного пуска"],
+["P28","Насос после достижения температуры","0","0 — крутит постоянно, 1 — 2 мин каждые 10 мин"],
+["P37","Поведение после достижения температуры","0","0 — умный стоп, 1 — сразу стоп"],
+["P116","Регулирование по воде","0","0 — по входу, 1 — по выходу"],
+["P117 / P118","Защита от замерзания: улица / вода","5 / 3 °C","Сначала крутит насос, при дальнейшем охлаждении включает нагрев"],
+["P31","Время работы до оттайки","45 мин","В мороз оттайка забирает часть тепла"],
+["P35","Максимальное время оттайки","10 мин",""],
+["P22","Порог наружной температуры","−15 °C","В инструкции противоречиво: запрет запуска или порог ТЭНа. Встал в мороз — проверить первым"],
+["L12–L16","Дезинфекция бака ГВС","выключена","Раз в 7 дней в 23:00, 70 °C, 10 мин"],
+["№1","Частота компрессора","0–150 Гц","Целевая при отоплении 20–120 Гц (заводские, менять не нужно)"],
+["№2","Обороты вентилятора","об/мин = Гц × 15","45 Гц ≈ 675 об/мин"],
+["№7","Ток фазы компрессора","0–50 А",""],
+["№25","Расход воды","номинал 3,1 м³/ч","Главный показатель здоровья гидравлики"],
+["№27","Входное напряжение","220–240 В","Ниже ~190 В на высокой частоте — сеть на пределе"],
+["№28","Входной ток агрегата","0–99,99 А","Норма до 35 А"],
+["№29","Мощность сейчас","кВт","Сравнивать с лимитом 5 / 10 кВт"],
+["№30","Счётчик энергии","кВт·ч с запуска","Для расчёта стоимости в разделе «Тариф»"]];
+var READ_TIPS=[
+ "<b>После пуска и в сильный мороз 80–120 Гц — нормально:</b> насос догоняет тепло. Высокая частота сама по себе не ошибка.",
+ "<b>На уставке частота падает до 30–60 Гц.</b> Если долго держится у максимума в тёплую погоду — проверьте расход №25, фильтр и воздух.",
+ "<b>Пуски чаще чем раз в 10 минут</b> — слишком высокая уставка или мал объём воды (буфер 100–150 л).",
+ "<b>EEV (ЭРВ) 0–480 P</b> регулируется сам: середина — норма (273 P ≈ 57 %). Долго у краёв (около 0 или 480) — повод показать сервису.",
+ "<b>При 0 °C и уставке 53 °C насос шёл на 49 Гц</b> — ниже потолка: в такую погоду ограничение не мешает. Вентилятор упирается в свои 45 Гц."];
+var CAP_TIPS=[
+ "<b>Тихий режим</b> — включён постоянно или по ночному таймеру? Смотрите значок на экране. Правильно — таймер только на 07–09 и 18–22.",
+ "<b>P88 / P89</b> — потолок компрессора и вентилятора в тихом режиме. Заводские 50 / 40 Гц; ваши 54 / 45 — значит, меняли.",
+ "<b>Если тихий режим выключен</b>, но частота упирается — смотрите пределы целевой частоты в заводских параметрах (пароль 2345). Какой именно параметр меняли, по инструкции не определить — спросите монтажников.",
+ "<b>Ночь 17.12:</b> −13 °C, уставка 51 °C, потолок 54 Гц → вода встала на 43 °C, дом остыл с 24 до 18 °C. На 54 Гц при −13 °C насос даёт ≈ 6–7 кВт тепла, дому нужно больше."];
+var TODOS=[["Раз в месяц","Давление по манометру — не ниже 1 бар (норма 1–3 бар)"],
+["Раз в неделю зимой","№27–29 в пиковые часы: напряжение, ток, мощность"],
+["После снегопада","Свободные решётки испарителя и дренаж конденсата"],
+["Раз в сезон","Промыть сетку фильтра на обратке (40 mesh, нержавейка)"],
+["Раз в сезон","Расход №25 около 3,1 м³/ч и разница вход / выход"],
+["Перед морозом","Защита P117 / P118 активна, резерв питания готов"],
+["Раз в год","Подтяжка клемм питания при полностью снятом напряжении"],
+["Раз в год, после 1 мая","Сверить ставки тарифа с квитанцией"]];
+var SAFETY=[
+ "<b>Нет света — нет защиты.</b> В мороз вода в наружном блоке может замёрзнуть и разорвать теплообменник.",
+ "<b>R290 — пропан.</b> Горючий хладагент: открытый огонь рядом нельзя, контур вскрывает только сервис.",
+ "<b>Антифриз</b> — при баке ГВС только пропиленгликоль с ингибиторами, не автомобильный, без оцинкованных труб. Гликоль снижает производительность.",
+ "<b>Долгий простой зимой</b> — слейте воду из контура."];
+var HYDRO=[["Давление воды","1–3 бар (0,1–0,3 МПа)"],["После заполнения","> 1,5 бар"],["Номинальный расход","3,1 м³/ч ≈ 52 л/мин"],
+ ["Сопротивление по воде","55 кПа"],["Присоединение",'G 1¼"'],["Расширительный бак","8 л, встроенный"],["Фильтр на обратке","обязателен, 40 mesh"],
+ ["Буфер","рекомендуется 100–150 л"],["Вода","pH 7–8,5, фильтр., умягч."],["Шум","54 дБ(A)"],
+ ["Отопление","улица −25…+35 °C, вода 20–75 °C"],["ГВС","улица −25…+45 °C, вода 20–65 °C"],["Охлаждение","улица +15…+45 °C, вода 5–25 °C"]];
+var ELEC=[["Питание","220–240 В, 50 Гц, 1 ф."],["Максимум","7,5 кВт / 35 А"],["Линия","отдельная, с заземлением"],["Защита","УЗО 30 мА + автомат «D»"],
+ ["Кабель","3G 6 мм² (AWG 10), H07RN-F"],["E94","ниже 165 В или выше 265 В"],["Стабилизатор","TTN 20 кВА — 35 А с запасом"],["Тревожно","ниже ~190 В под нагрузкой"]];
+
+/* =====================================================================
+   УТИЛИТЫ
+   ===================================================================== */
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function clamp(v,a,b){return v<a?a:(v>b?b:v);}
+function lerp(a,b,t){return a+(b-a)*t;}
+function n(v,d){if(v===null||v===undefined||isNaN(v)||!isFinite(v))return "—";var s=Number(v).toFixed(d===undefined?1:d);if(/^-0(\.0+)?$/.test(s))s=s.slice(1);return s.replace(".",",").replace("-","−");}
+function esc(s){return String(s===null||s===undefined?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function hm(h){h=((h%24)+24)%24;var H=Math.floor(h),M=Math.round((h-H)*60);if(M===60){H=(H+1)%24;M=0;}return (H<10?"0":"")+H+":"+(M<10?"0":"")+M;}
+function uid(){return "r"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
+function kpi(l,v,u,c,em){return '<div class="kpi '+(c?"c-"+c:"")+'"><span>'+l+"</span><b>"+v+(u?" <small>"+u+"</small>":"")+"</b>"+(em?"<em>"+em+"</em>":"")+"</div>";}
+function kv(k,v){return "<dt>"+k+"</dt><dd>"+v+"</dd>";}
+function toast(msg,kind,act){var t=document.createElement("div");t.className="toast "+(kind||"");t.innerHTML='<span style="flex:1">'+esc(msg)+"</span>";
+ if(act){var b=document.createElement("button");b.className="btn sm pri";b.type="button";b.textContent=act.label;b.onclick=function(){act.fn();t.remove();};t.appendChild(b);}
+ $("#toasts").appendChild(t);setTimeout(function(){t.remove();},act?7000:3000);}
+function download(name,text,type){try{var blob=new Blob([text],{type:type||"text/plain;charset=utf-8"}),u=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=u;a.download=name;document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(u);},3000);return true;}
+ catch(e){toast("Скачивание недоступно на этом устройстве","bad");return false;}}
+var rafQ={};
+function later(key,fn){if(rafQ[key])return;rafQ[key]=true;(window.requestAnimationFrame||setTimeout)(function(){rafQ[key]=false;fn();});}
+
+/* =====================================================================
+   ХРАНЕНИЕ (localStorage → память вкладки)
+   ===================================================================== */
+var store=(function(){var ok=false,mem={};try{localStorage.setItem("mc2.t","1");localStorage.removeItem("mc2.t");ok=true;}catch(e){}
+ return{ok:ok,get:function(k,d){try{if(ok){var v=localStorage.getItem(k);if(v!==null)return JSON.parse(v);}}catch(e){}return (k in mem)?mem[k]:d;},
+  set:function(k,v){mem[k]=v;if(!ok)return;try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};})();
+function merge(def,obj){var o={},k;for(k in def)o[k]=def[k];if(obj&&typeof obj==="object")for(k in def)if(obj[k]!==undefined&&obj[k]!==null)o[k]=obj[k];return o;}
+
+var SDEF={f:54,cap:true,p88:54,tout:-7,curve:0,tw:51,dhw:false,dhwT:55,v:226,other:.6,hourMode:"live",k:.30};
+var DDEF={tout:-13,capPeak:54,capOff:90,curve:0,tw:51,profile:true,ess:0,other:.4,buffer:100,k:.30,ch:5,ua:.30,tin:23,start:0,dhw:false,dhwHour:13,defrost:true};
+var TDEF={t1:1.19,t2:2.16,norm:700,base:250,src:"model",kwh:40,days:210,scop:3.0};
+var CDEF={liters:200,dt:25,cop:2.2,q:7};
+var S,D,T,C,J,TD;
+function loadState(){
+ S=merge(SDEF,store.get("mc2.S"));D=merge(DDEF,store.get("mc2.D"));T=merge(TDEF,store.get("mc2.T"));C=merge(CDEF,store.get("mc2.C"));
+ TD=store.get("mc2.TD",{})||{};
+ J=store.get("mc2.J",null);
+ if(!J){var old=store.get("hp.J",null);J=(old&&old.length)?old.map(normRow):clone(SEED);} /* перенос журнала из v1.x */
+}
+function clone(x){return JSON.parse(JSON.stringify(x));}
+function normRow(r){var o={id:r.id||uid(),date:r.date||"",time:r.time||"",note:r.note||""};
+ ["tout","f","a","v","fan","sh","dhw","eev"].forEach(function(k){var v=r[k];o[k]=(v===""||v===null||v===undefined||isNaN(v))?null:Number(v);});return o;}
+var saveT=null;
+function save(){clearTimeout(saveT);saveT=setTimeout(saveNow,300);}
+function saveNow(){store.set("mc2.S",S);store.set("mc2.D",D);store.set("mc2.T",T);store.set("mc2.C",C);store.set("mc2.J",J);store.set("mc2.TD",TD);}
+
+/* =====================================================================
+   ЯДРО РАСЧЁТА
+   ===================================================================== */
+function seg(arr,v){var L=arr.length;if(v<=arr[0])return[0,clamp((v-arr[0])/(arr[1]-arr[0]),-1,0)];
+ if(v>=arr[L-1])return[L-2,clamp((v-arr[L-2])/(arr[L-1]-arr[L-2]),1,2)];
+ for(var i=0;i<L-1;i++)if(v>=arr[i]&&v<=arr[i+1])return[i,(v-arr[i])/(arr[i+1]-arr[i])];return[0,0];}
+function bil(g,t,w){var A=seg(MAN.t,t),B=seg(MAN.w,w);
+ return lerp(lerp(g[A[0]][B[0]],g[A[0]][B[0]+1],B[1]),lerp(g[A[0]+1][B[0]],g[A[0]+1][B[0]+1],B[1]),A[1]);}
+function manualAt(t,w){var kw=clamp(bil(MAN.kw,t,w),1,9.2),cop=clamp(bil(MAN.cop,t,w),.85,4.6);
+ return{kw:kw,a:clamp(bil(MAN.a,t,w),5,45),cop:cop,heat:kw*cop,ext:(t<MAN.t[0]||t>MAN.t[4]||w<MAN.w[0]||w>MAN.w[4])};}
+function copAt(t,w){return clamp(bil(MAN.cop,t,w),.9,4.3);}
+/* поправка на погоду/воду: замеры сняты около −7 °C / 55 °C (паспорт 6,9 кВт) */
+function tempFactor(t,w){return clamp(manualAt(t,w).kw/6.9,.72,1.35);}
+var FIT={a:.1169,b:-2.5314,r2:1,n:0};
+function refit(){var p=J.filter(function(r){return r.a>0&&r.v>0&&r.f>0;}).map(function(r){return[r.f,r.a*r.v/1000];});
+ FIT.n=p.length;if(p.length<2){FIT.a=.1169;FIT.b=-2.5314;FIT.r2=1;return;}
+ var sx=0,sy=0,i;for(i=0;i<p.length;i++){sx+=p[i][0];sy+=p[i][1];}
+ var mx=sx/p.length,my=sy/p.length,sxy=0,sxx=0,syy=0;
+ for(i=0;i<p.length;i++){var dx=p[i][0]-mx,dy=p[i][1]-my;sxy+=dx*dy;sxx+=dx*dx;syy+=dy*dy;}
+ if(sxx<=0){FIT.a=.1169;FIT.b=-2.5314;FIT.r2=1;return;}
+ var a=sxy/sxx,b=my-a*mx;if(a<=0){a=.1169;b=-2.5314;}
+ FIT.a=a;FIT.b=b;FIT.r2=syy>0?clamp(sxy*sxy/(sxx*syy),0,1):1;}
+function powerAt(f,t,w){if(f<=0)return .06;return clamp((FIT.a*f+FIT.b)*tempFactor(t,w),.12,7.5);}
+/* частота, на которой насос выходит на паспортные 7,5 кВт (выше — уже не растёт) */
+function fullFreq(t,w){return clamp(Math.round((7.5/tempFactor(t,w)-FIT.b)/FIT.a),20,120);}
+function maxFreqFor(budget,t,w){for(var f=fullFreq(t,w);f>=20;f--)if(powerAt(f,t,w)<=budget)return f;return 0;}
+function isPeak(h){h=((h%24)+24)%24;return (h>=7&&h<9)||(h>=18&&h<22);}
+function limitAt(h){return isPeak(h)?5:10;}
+function nextSwitch(h){var b=[7,9,18,22,31];for(var i=0;i<b.length;i++)if(b[i]>h+1e-9)return b[i];return 31;}
+function curveTemp(id,t){var c=CUR[id];if(!c)return null;var A=seg(CT,t);return lerp(c.v[A[0]],c.v[A[0]+1],A[1]);}
+function houseLoad(h,profile,base){h=((h%24)+24)%24;if(!profile)return base;var v=base;
+ if(h>=7&&h<8.5)v+=2.2;if(h>=13&&h<14)v+=1.2;if(h>=18&&h<21)v+=2.6;if(h>=22.5&&h<23.2)v+=1.0;return v;}
+function nowHour(){var d=new Date();return d.getHours()+d.getMinutes()/60;}
+function pultHour(){return S.hourMode==="peak"?19:S.hourMode==="off"?3:nowHour();}
+function pultWater(){return S.dhw?S.dhwT:(S.curve?curveTemp(S.curve,S.tout):S.tw);}
+function effFreq(){return Math.min(S.f,S.cap?S.p88:120);}
+
+/* суточная модель: шаг 1 мин */
+function simulate(c){
+ var N=1440,dt=1/60,Cw=Math.max(.06,(c.buffer+40)*.001163);
+ var Tin=c.tin,Tw=c.tin+14,tank=45,soc=c.ess,run=true,defAcc=0,defLeft=0,dhwLeft=0,dhwDone=false;
+ var rows=[],energy=0,viol=0,minTin=99,maxTin=-99,below=0,essUsed=0,peakE=0;
+ for(var i=0;i<N;i++){
+  var h=(c.start+i/60)%24,lim=limitAt(h),peak=isPeak(h);
+  var setp=c.curve?curveTemp(c.curve,c.tout):c.tw,cap=peak?c.capPeak:c.capOff;
+  if(c.dhw&&!dhwDone&&Math.abs(h-c.dhwHour)<1/120){dhwLeft=30;dhwDone=true;}
+  var mode="heat",f=0;
+  if(dhwLeft>0){mode="dhw";f=cap;dhwLeft--;}
+  else if(defLeft>0){mode="def";f=Math.min(cap,60);defLeft--;}
+  else{if(!run&&Tw<setp-2)run=true;if(run&&Tw>setp+2)run=false;f=run?clamp(Math.round(20+(setp-Tw)*28),20,cap):0;}
+  var ref=mode==="dhw"?55:Tw;
+  var P=f>0?powerAt(f,c.tout,ref):.06,Q=f>0?P*copAt(c.tout,ref):0;
+  if(mode==="def")Q=-1.6;
+  if(c.defrost&&c.tout<=2&&mode==="heat"&&f>0){defAcc++;if(defAcc>=45){defLeft=10;defAcc=0;}}
+  var emit=mode==="dhw"?0:clamp(c.ua*(Tw-Tin),-3,25);
+  Tw=clamp(Tw+(Q-emit)*dt/Cw,4,78);
+  if(mode==="dhw")tank=clamp(tank+Q*dt/(200*.001163),10,65);
+  Tin=clamp(Tin+(emit-c.k*(Tin-c.tout))*dt/c.ch,4,32);
+  var hl=houseLoad(h,c.profile,c.other),tot=P+hl,over=Math.max(0,tot-lim);
+  if(over>0&&soc>.01){var eo=Math.min(over,3.5,soc/dt);soc=Math.max(0,soc-eo*dt);essUsed+=eo*dt;tot-=eo;}
+  if(tot>lim+.05)viol++;
+  if(peak)peakE+=P*dt;
+  energy+=P*dt;
+  if(Tin<minTin)minTin=Tin;if(Tin>maxTin)maxTin=Tin;if(Tin<22)below+=dt;
+  if(i%5===0)rows.push({h:h,rel:i/60,f:f,P:P,Q:Q,Tin:Tin,Tw:Tw,setp:setp,lim:lim,hl:hl,tot:tot,over:Math.max(0,tot-lim),soc:soc,mode:mode,tank:tank});}
+ return{rows:rows,energy:energy,viol:viol/60,minTin:minTin,maxTin:maxTin,below:below,essUsed:essUsed,peakE:peakE};}
+
+/* тариф: насос добавляется поверх быта → предельная цена */
+function tierCost(kwh){return Math.min(kwh,T.norm)*T.t1+Math.max(0,kwh-T.norm)*T.t2;}
+function pumpKwhDay(){return T.src==="manual"?Math.max(0,+T.kwh||0):(dayRes?dayRes.energy:40);}
+function economy(perDay){var m=Math.max(0,perDay)*30,c0=tierCost(T.base),c1=tierCost(T.base+m),cost=c1-c0;
+ return{month:m,cost:cost,eff:m>0?cost/m:T.t1,day:cost/30,total:T.base+m};}
+function marginalPrice(){return economy(pumpKwhDay()).eff;}
+
+/* =====================================================================
+   КОНТРОЛЫ (общий генератор + делегированные события)
+   ===================================================================== */
+function objOf(name){return name==="S"?S:name==="D"?D:name==="C"?C:T;}
+var CFG={};
+function fmtVal(c,v){return c.f?c.f(v):(n(v,c.d===undefined?0:c.d)+(c.u?" "+c.u:""));}
+function ctlHTML(c,on){CFG[on+"."+c.k]=c;var v=objOf(on)[c.k],id="c_"+on+"_"+c.k;
+ if(c.t==="tog")return '<label class="tog" id="w_'+id+'"><span class="cl">'+c.l+'</span><input type="checkbox" data-o="'+on+'" data-k="'+c.k+'"'+(v?" checked":"")+'><span class="sw"></span></label>';
+ if(c.t==="sel")return '<label class="ctl" id="w_'+id+'"><span class="cl">'+c.l+'</span><select data-o="'+on+'" data-k="'+c.k+'">'+
+  c.o.map(function(x){return '<option value="'+x[0]+'"'+(String(v)===String(x[0])?" selected":"")+">"+x[1]+"</option>";}).join("")+"</select>"+(c.h?'<span class="hint">'+c.h+"</span>":"")+"</label>";
+ return '<label class="ctl" id="w_'+id+'"><span class="cl">'+c.l+'<b class="cv" data-v="'+on+"."+c.k+'">'+fmtVal(c,v)+'</b></span>'+
+  '<input type="range" data-o="'+on+'" data-k="'+c.k+'" min="'+c.min+'" max="'+c.max+'" step="'+(c.s||1)+'" value="'+v+'" aria-label="'+esc(c.l)+'">'+(c.h?'<span class="hint">'+c.h+"</span>":"")+"</label>";}
+function bindCtls(root){
+ function on(e){var el=e.target,o=el.getAttribute("data-o"),k=el.getAttribute("data-k");if(!o||!k)return;
+  var c=CFG[o+"."+k],val;
+  if(el.type==="checkbox")val=el.checked;else if(el.type==="range")val=parseFloat(el.value);
+  else{var p=parseFloat(el.value);val=(isNaN(p)||String(p)!==el.value)?el.value:p;}
+  objOf(o)[k]=val;
+  var lbl=root.querySelector('[data-v="'+o+"."+k+'"]');if(lbl&&c)lbl.textContent=fmtVal(c,val);
+  onChange(o);save();}
+ root.addEventListener("input",on);root.addEventListener("change",on);}
+function onChange(o){if(o==="S")later("pult",updatePult);else if(o==="D")later("day",runDay);else if(o==="C")later("tar",updateTariff);}
+function syncCtls(root){$$("[data-o][data-k]",root).forEach(function(el){var o=el.getAttribute("data-o"),k=el.getAttribute("data-k"),v=objOf(o)[k],c=CFG[o+"."+k];
+ if(el.type==="checkbox")el.checked=!!v;else el.value=v;var lbl=root.querySelector('[data-v="'+o+"."+k+'"]');if(lbl&&c)lbl.textContent=fmtVal(c,v);});}
+
+var PULT_CTL=[
+ {k:"f",l:"Частота компрессора (цель)",min:20,max:120,u:"Гц"},
+ {k:"cap",t:"tog",l:"Тихий режим · потолок P88"},
+ {k:"p88",l:"P88 · потолок компрессора",min:20,max:70,u:"Гц",h:"Завод 50 Гц, у вас 54"},
+ {k:"tout",l:"На улице",min:-25,max:20,u:"°C"},
+ {k:"curve",t:"sel",l:"Температура подачи",o:[[0,"Ручная уставка"],[5,"Кривая HH5 · 40–50 °C"],[2,"Кривая HH2 · 45–55 °C"],[1,"Кривая HH1 · 50–55 °C"]]},
+ {k:"tw",l:"Ручная уставка подачи",min:30,max:65,u:"°C"},
+ {k:"dhw",t:"tog",l:"Сейчас греет бойлер ГВС"},
+ {k:"dhwT",l:"Уставка ГВС",min:40,max:65,u:"°C"},
+ {k:"v",l:"Напряжение сети",min:165,max:265,u:"В",h:"Ниже 165 или выше 265 В — ошибка E94"},
+ {k:"other",l:"Остальная нагрузка дома",min:0,max:8,s:.1,d:1,u:"кВт"},
+ {k:"hourMode",t:"sel",l:"Время для лимита",o:[["live","Сейчас, по часам"],["peak","Пик · 5 кВт"],["off","Окно · 10 кВт"]]},
+ {k:"k",l:"Теплопотери дома",min:.12,max:.6,s:.01,d:2,u:"кВт/°C",h:"0,30 — подобрано по ночи 17.12 (дом +24 °C)"}];
+var PULT_PRESETS=[
+ ["Как сейчас",function(){var d=merge(SDEF,{});for(var k in d)S[k]=d[k];}],
+ ["Ночь 17.12",function(){S.f=90;S.cap=true;S.p88=54;S.tout=-13;S.tw=51;S.curve=0;S.dhw=false;S.v=226;S.other=.3;S.hourMode="off";}],
+ ["Пик, −10 °C",function(){S.f=54;S.cap=true;S.p88=54;S.tout=-10;S.curve=2;S.dhw=false;S.other=1.2;S.hourMode="peak";}],
+ ["Окно 10 кВт, полная",function(){S.cap=false;S.f=90;S.hourMode="off";}]];
+var DAY_CTL=[
+ {k:"tout",l:"На улице (сутки)",min:-25,max:10,u:"°C"},
+ {k:"capPeak",l:"Потолок в пик · 5 кВт",min:20,max:120,u:"Гц"},
+ {k:"capOff",l:"Потолок в окна · 10 кВт",min:20,max:120,u:"Гц"},
+ {k:"curve",t:"sel",l:"Подача",o:[[0,"Ручная уставка"],[5,"HH5"],[2,"HH2"],[1,"HH1"]]},
+ {k:"tw",l:"Ручная уставка",min:35,max:65,u:"°C"},
+ {k:"ess",l:"Батарея ESS",min:0,max:20,s:.5,d:1,u:"кВт·ч"},
+ {k:"profile",t:"tog",l:"Бытовая нагрузка по расписанию"}];
+var DAY_ADV=[
+ {k:"other",l:"Базовая нагрузка дома",min:0,max:4,s:.1,d:1,u:"кВт"},
+ {k:"tin",l:"Дом в начале суток",min:16,max:26,s:.5,d:1,u:"°C"},
+ {k:"start",l:"Начало суток",min:0,max:23,f:function(v){return hm(v);}},
+ {k:"k",l:"Теплопотери дома",min:.12,max:.6,s:.01,d:2,u:"кВт/°C"},
+ {k:"ch",l:"Теплоёмкость дома",min:2,max:20,s:.5,d:1,u:"кВт·ч/°C"},
+ {k:"ua",l:"Отдача радиаторов",min:.15,max:.6,s:.01,d:2,u:"кВт/°C"},
+ {k:"buffer",l:"Буферная ёмкость",min:0,max:300,s:10,u:"л"},
+ {k:"dhwHour",l:"Нагрев бойлера в",min:0,max:23,f:function(v){return hm(v);}},
+ {k:"dhw",t:"tog",l:"Греть бойлер ГВС (30 мин)"},
+ {k:"defrost",t:"tog",l:"Оттайка P31 / P35 (при ≤ +2 °C)"}];
+var DAY_PRESETS=[["Ночь 17.12",{tout:-13,capPeak:54,capOff:54,curve:0,tw:51,profile:false,other:.3,ess:0,tin:24,start:21,dhw:false}],
+ ["Ночью 80 Гц",{tout:-13,capPeak:54,capOff:80,start:21,tin:24}],
+ ["HH2 + буфер 150",{tout:-13,curve:2,buffer:150,capPeak:54,capOff:90,start:0,tin:22}],
+ ["−20 °C и ESS 5",{tout:-20,capPeak:54,capOff:95,ess:5,start:0,tin:23,profile:true}]];
+var DHW_CTL=[{k:"liters",l:"Объём бака",min:80,max:500,s:10,u:"л"},{k:"dt",l:"Нагрев на",min:10,max:45,u:"°C"},
+ {k:"cop",l:"COP в режиме ГВС",min:1,max:3.5,s:.05,d:2},{k:"q",l:"Тепло на ГВС",min:2,max:14,s:.5,d:1,u:"кВт"}];
+
+/* =====================================================================
+   ГРАФИКИ (canvas, без библиотек)
+   ===================================================================== */
+var CHARTS=[];
+function Chart(id,opt){var c=document.getElementById(id);this.cv=c;this.g=c.getContext("2d");this.opt=opt;this.hover=null;this.w=300;this.h=200;
+ var tip=document.createElement("div");tip.className="tip";c.parentNode.appendChild(tip);this.tip=tip;var self=this,hideT=null;
+ function pos(e){var r=c.getBoundingClientRect();self.hover={x:e.clientX-r.left,y:e.clientY-r.top};clearTimeout(hideT);self.draw();}
+ function hide(){self.hover=null;self.draw();if(self.opt.onLeave)self.opt.onLeave();}
+ if(window.PointerEvent){c.addEventListener("pointermove",pos);c.addEventListener("pointerdown",pos);
+  c.addEventListener("pointerleave",function(e){if(e.pointerType==="mouse")hide();});
+  c.addEventListener("pointerup",function(e){if(e.pointerType!=="mouse"){clearTimeout(hideT);hideT=setTimeout(hide,2500);}});
+  c.addEventListener("pointercancel",function(){clearTimeout(hideT);hideT=setTimeout(hide,1200);});}
+ else{c.addEventListener("mousemove",pos);c.addEventListener("mouseleave",hide);
+  c.addEventListener("touchstart",function(e){if(e.touches[0])pos(e.touches[0]);},{passive:true});
+  c.addEventListener("touchend",function(){hideT=setTimeout(hide,2500);});}
+ CHARTS.push(this);this.size();}
+Chart.prototype.size=function(){var r=this.cv.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);
+ this.w=Math.max(200,r.width);this.h=Math.max(140,r.height);this.cv.width=Math.round(this.w*dpr);this.cv.height=Math.round(this.h*dpr);this.g.setTransform(dpr,0,0,dpr,0,0);};
+Chart.prototype.X=function(x){var o=this.opt;return this.pl+(x-o.x.min)/(o.x.max-o.x.min)*(this.w-this.pl-this.pr);};
+Chart.prototype.Y=function(y,ax){var o=this.opt,s=(ax===1&&o.y2)?o.y2:o.y;return this.h-28-(y-s.min)/(s.max-s.min)*(this.h-14-28);};
+var MONO=null;
+Chart.prototype.draw=function(){
+ var o=this.opt,g=this.g,self=this,i,v,yy,W=this.w,H=this.h,narrow=W<420;
+ if(!MONO)MONO=(getComputedStyle(document.documentElement).getPropertyValue("--fm")||"monospace").trim();
+ this.pl=narrow?38:46;this.pr=o.y2?(narrow?34:42):12;var pt=14,pb=28;
+ g.clearRect(0,0,W,H);g.fillStyle="rgba(10,19,31,.6)";g.fillRect(0,0,W,H);
+ if(o.bands)o.bands.forEach(function(b){g.fillStyle="rgba(255,92,92,.10)";g.fillRect(self.X(b.a),pt,self.X(b.b)-self.X(b.a),H-pt-pb);});
+ g.font="11px "+MONO;g.textBaseline="middle";
+ for(i=0;i<=4;i++){v=o.y.min+(o.y.max-o.y.min)*i/4;yy=this.Y(v);
+  g.strokeStyle="rgba(125,211,252,.10)";g.lineWidth=1;g.beginPath();g.moveTo(this.pl,yy);g.lineTo(W-this.pr,yy);g.stroke();
+  g.fillStyle="rgba(169,189,208,.8)";g.textAlign="right";g.fillText(n(v,o.y.d||0),this.pl-6,yy);}
+ if(o.y2)for(i=0;i<=4;i++){v=o.y2.min+(o.y2.max-o.y2.min)*i/4;g.fillStyle="rgba(255,159,28,.85)";g.textAlign="left";g.fillText(n(v,0),W-this.pr+5,this.Y(v,1));}
+ var nx=narrow?Math.min(4,o.x.ticks||6):(o.x.ticks||6);g.textAlign="center";g.textBaseline="top";
+ for(i=0;i<=nx;i++){var xv=o.x.min+(o.x.max-o.x.min)*i/nx,xx=this.X(xv);
+  g.strokeStyle="rgba(125,211,252,.07)";g.beginPath();g.moveTo(xx,pt);g.lineTo(xx,H-pb);g.stroke();
+  g.fillStyle="rgba(169,189,208,.8)";g.fillText(o.x.fmt?o.x.fmt(xv):n(xv,0),xx,H-pb+6);}
+ if(o.y.label){g.textAlign="left";g.fillStyle="rgba(126,148,170,.95)";g.fillText(o.y.label,this.pl+4,pt+2);}
+ o.series.forEach(function(s){if(s.hidden||!s.pts||!s.pts.length)return;var p=s.pts;
+  g.save();g.lineWidth=s.w||2.2;g.strokeStyle=s.c;if(g.setLineDash)g.setLineDash(s.dash||[]);g.lineJoin="round";g.lineCap="round";
+  if(s.type==="area"){g.beginPath();g.moveTo(self.X(p[0][0]),self.Y(o.y.min));p.forEach(function(q){g.lineTo(self.X(q[0]),self.Y(q[1],s.ax));});
+   g.lineTo(self.X(p[p.length-1][0]),self.Y(o.y.min));g.closePath();g.globalAlpha=.22;g.fillStyle=s.c;g.fill();g.globalAlpha=1;}
+  if(s.type!=="scatter"){g.beginPath();p.forEach(function(q,j){var X=self.X(q[0]),Y=self.Y(q[1],s.ax);
+   if(j===0)g.moveTo(X,Y);else if(s.type==="step"){g.lineTo(X,self.Y(p[j-1][1],s.ax));g.lineTo(X,Y);}else g.lineTo(X,Y);});g.stroke();}
+  if(s.type==="scatter"||s.dots){if(g.setLineDash)g.setLineDash([]);p.forEach(function(q){g.beginPath();g.arc(self.X(q[0]),self.Y(q[1],s.ax),s.r||4,0,7);g.fillStyle=s.c;g.fill();g.strokeStyle="#070c14";g.lineWidth=1.5;g.stroke();});}
+  g.restore();});
+ if(o.marks)o.marks.forEach(function(m){var X=self.X(m.x);g.save();if(g.setLineDash)g.setLineDash([4,4]);g.strokeStyle=m.c||"#fff";g.lineWidth=1.4;
+  g.beginPath();g.moveTo(X,pt);g.lineTo(X,H-pb);g.stroke();if(m.t){g.fillStyle=m.c||"#fff";g.textAlign="center";g.textBaseline="top";g.fillText(m.t,X,pt+2);}g.restore();});
+ if(this.hover&&this.hover.x>this.pl&&this.hover.x<W-this.pr){
+  var x0=o.x.min+(this.hover.x-this.pl)/(W-this.pl-this.pr)*(o.x.max-o.x.min),rows=[];
+  g.strokeStyle="rgba(232,241,250,.35)";g.lineWidth=1;g.beginPath();g.moveTo(this.hover.x,pt);g.lineTo(this.hover.x,H-pb);g.stroke();
+  o.series.forEach(function(s){if(s.hidden||!s.pts||!s.pts.length||s.noTip)return;var best=null,bd=1e9;
+   s.pts.forEach(function(p){var d=Math.abs(p[0]-x0);if(d<bd){bd=d;best=p;}});
+   if(best&&bd<(o.x.max-o.x.min)*.08){rows.push('<span style="color:'+s.c+'">●</span> '+esc(s.name)+" <b>"+n(best[1],s.tipD!==undefined?s.tipD:(o.tipD!==undefined?o.tipD:1))+"</b>");
+    g.beginPath();g.arc(self.X(best[0]),self.Y(best[1],s.ax),4,0,7);g.fillStyle=s.c;g.fill();}});
+  if(rows.length){this.tip.innerHTML='<div style="color:#7e94aa">'+(o.x.fmt?o.x.fmt(x0):n(x0,1))+(o.x.unit||"")+"</div>"+rows.join("<br>");
+   this.tip.style.opacity=1;var tw=this.tip.offsetWidth,th=this.tip.offsetHeight,lx=this.hover.x+14;if(lx+tw>W-4)lx=this.hover.x-tw-14;
+   this.tip.style.left=Math.max(4,lx)+"px";this.tip.style.top=clamp(this.hover.y-th/2,4,Math.max(4,H-th-4))+"px";}
+  else this.tip.style.opacity=0;
+  if(o.onHover)o.onHover(x0,this.hover.y);}
+ else this.tip.style.opacity=0;};
+function legend(id,ch){var box=document.getElementById(id);if(!box)return;
+ var vis=ch.opt.series.filter(function(s){return !s.noLegend;});
+ box.innerHTML=vis.map(function(s,i){return '<button type="button" class="lg'+(s.hidden?" off":"")+'" data-i="'+i+'"><i style="background:'+s.c+'"></i>'+esc(s.name)+"</button>";}).join("");
+ $$(".lg",box).forEach(function(b){b.onclick=function(){var s=vis[+b.getAttribute("data-i")];if(s){s.hidden=!s.hidden;legend(id,ch);ch.draw();}};});}
+function keepHidden(oldS,newS){var hid={};(oldS||[]).forEach(function(s){if(s.hidden)hid[s.name]=1;});newS.forEach(function(s){if(hid[s.name])s.hidden=true;});return newS;}
+
+/* =====================================================================
+   ГЛАВНОЕ
+   ===================================================================== */
+function renderNow(){
+ var h=nowHour(),lim=limitAt(h),peak=isPeak(h),nx=nextSwitch(h),left=Math.round((nx-h)*60),tw=pultWater();
+ var fmax=maxFreqFor(lim-S.other-.3,S.tout,tw),P=powerAt(fmax,S.tout,tw),ffull=fullFreq(S.tout,tw);
+ $("#clock").textContent=hm(h);$("#clockLim").textContent=peak?"пик · 5 кВт":"10 кВт";$("#clockDot").classList.toggle("peak",peak);
+ $("#nowCap").textContent=peak?"Пиковое окно — 5 кВт на весь дом":"Окно 10 кВт";
+ $("#nowKv").innerHTML=kv("Время",hm(h))+kv("Лимит дома",lim+" кВт ≈ "+Math.round(lim*1000/230)+" А")+
+  kv("Смена окна",hm(nx)+" · через "+(left>=60?Math.floor(left/60)+" ч ":"")+(left%60)+" мин")+
+  kv("Нагрузка дома",n(S.other,1)+" кВт")+kv("Потолок насоса",fmax?((fmax>=ffull?"полная мощность, ~":"≤ ")+fmax+" Гц · "+n(P,1)+" кВт"):"не помещается")+
+  kv("Условия",n(S.tout,0)+" °C · вода "+n(tw,0)+" °C");
+ var A=[];
+ if(peak)A.push(["bad","Пик до "+hm(nx)+": насос не выше ~"+Math.min(fmax||20,S.p88)+" Гц, плиту, чайник и бойлер не включать."]);
+ else if(nx-h<=2&&(nx===7||nx===18))A.push(["warn","Через "+left+" мин пик — прогрейте дом сейчас, пока доступно 10 кВт."]);
+ else A.push(["ok","Можно работать на полную. Подходящее время для бойлера ГВС и стирки"+((h>=9&&h<18)?".":" — днём, 09–18.")]);
+ if(fmax&&S.cap&&!peak&&S.p88<fmax)A.push(["info","Потолок P88 = "+S.p88+" Гц ниже возможного ("+fmax+" Гц) — тихий режим в окне 10 кВт можно снять."]);
+ $("#nowAdvice").innerHTML=A.map(function(w){return '<div class="w w-'+w[0]+'">'+esc(w[1])+"</div>";}).join("");}
+
+/* =====================================================================
+   КАЛЬКУЛЯТОР
+   ===================================================================== */
+function updatePult(){
+ refit();
+ var f=effFreq(),tw=pultWater(),P=powerAt(f,S.tout,tw),A=P*1000/Math.max(120,S.v),COP=copAt(S.tout,tw),Q=P*COP;
+ var h=pultHour(),lim=limitAt(h),used=P+S.other,left=lim-used,need=Math.max(0,S.k*(24-S.tout)),bal=Q-need,price=marginalPrice();
+ $("#w_c_S_tw").classList.toggle("off",!!S.curve||S.dhw);$("#w_c_S_p88").classList.toggle("off",!S.cap);$("#w_c_S_dhwT").classList.toggle("off",!S.dhw);
+ $("#kpis").innerHTML=
+  kpi("Компрессор",n(f,0),"Гц","",(S.cap&&S.f>S.p88)?"упор в P88":"цель "+S.f+" Гц")+
+  kpi("Ток из сети",n(A,1),"А",A>35?"bad":A>25?"warn":"",n(A/35*100,0)+"% от 35 А")+
+  kpi("Из сети",n(P,2),"кВт","hot","≈ "+n(P*price,1)+" сом/ч")+
+  kpi("Тепло в дом",n(Q,1),"кВт","hot","нужно ≈ "+n(need,1)+" кВт")+
+  kpi("COP",n(COP,2),"","acid","вода "+n(tw,0)+" °C")+
+  kpi("Баланс",(bal>=0?"+":"")+n(bal,1),"кВт",bal<0?"bad":"ok",bal<0?"дом остывает":"дом прогревается");
+ var sc=Math.max(lim,used);
+ $("#bP").style.width=(Math.min(P,lim)/sc*100)+"%";$("#bO").style.width=(Math.max(0,Math.min(S.other,lim-Math.min(P,lim)))/sc*100)+"%";$("#bX").style.width=(Math.max(0,used-lim)/sc*100)+"%";
+ $("#budTitle").textContent="Лимит "+lim+" кВт · "+(S.hourMode==="live"?hm(h):(isPeak(h)?"пик":"окно 10 кВт"));
+ $("#budNow").textContent=n(used,2)+" / "+lim+" кВт";
+ $("#lgP").textContent=n(P,2)+" кВт";$("#lgO").textContent=n(S.other,1)+" кВт";$("#lgF").textContent=n(left,2)+" кВт";
+ var W=[];
+ if(used>lim)W.push(["bad","Превышен лимит "+lim+" кВт на "+n(used-lim,2)+" кВт. Нужно ≤ "+maxFreqFor(lim-S.other-.2,S.tout,tw)+" Гц или меньше нагрузки дома."]);
+ if(A>35)W.push(["bad","Ток "+n(A,1)+" А выше паспортных 35 А."]);
+ if(S.v<165||S.v>265)W.push(["bad","E94: напряжение "+n(S.v,0)+" В вне 165–265 В."]);
+ else if(S.v<190)W.push(["warn","Напряжение "+n(S.v,0)+" В — сеть на пределе, возможны P10 / P26."]);
+ if(tw>=60&&S.tout<-5)W.push(["warn","Вода "+n(tw,0)+" °C в мороз: COP "+n(COP,2)+" — почти электрокотёл."]);
+ if(bal<0&&!S.dhw)W.push(["warn","Не хватает "+n(-bal,1)+" кВт тепла — дом будет остывать."]);
+ if(S.cap&&S.f>S.p88)W.push(["info","Цель "+S.f+" Гц срезана потолком P88 = "+S.p88+" Гц."]);
+ if(S.dhw)W.push(["info","Приоритет ГВС: радиаторы сейчас без тепла."]);
+ if(isPeak(h)&&S.other>1.5)W.push(["warn","В пик в доме "+n(S.other,1)+" кВт — перенесите тяжёлую нагрузку в окно 10 кВт."]);
+ if(!W.length)W.push(["ok","Всё в норме: свободно "+n(left,2)+" кВт, дом получает "+n(Q,1)+" кВт тепла."]);
+ $("#warns").innerHTML=W.map(function(w){return '<div class="w w-'+w[0]+'">'+esc(w[1])+"</div>";}).join("");
+ var m=manualAt(S.tout,tw);
+ $("#cmp").innerHTML=kpi("Паспорт · из сети",n(m.kw,2),"кВт","hot")+kpi("Паспорт · ток",n(m.a,1),"А","")+kpi("Паспорт · тепло",n(m.heat,1),"кВт","hot")+kpi("Паспорт · COP",n(m.cop,2),"","acid",m.ext?"вне таблицы, экстраполяция":"");
+ renderNow();renderFreq();drawFit();drawMatrixChart();drawCurve();renderCurveNow();updateTariff();}
+
+/* =====================================================================
+   ЧАСТОТЫ
+   ===================================================================== */
+var fChart;
+function renderFreq(){
+ var tw=pultWater(),meas={};J.forEach(function(r){if(r.a>0&&r.f)meas[Math.round(r.f)]=1;});
+ var fmax=fullFreq(S.tout,tw);
+ var fs=[45,54,60,70,80];if(fs.indexOf(fmax)<0&&fmax>20)fs.push(fmax);fs.sort(function(a,b){return a-b;});
+ var cur=effFreq();
+ $("#freqCap").textContent="Улица "+n(S.tout,0)+" °C · вода "+n(tw,0)+" °C · сеть "+n(S.v,0)+" В · дом "+n(S.other,1)+" кВт";
+ $("#freqTable").innerHTML="<thead><tr><th>Гц</th><th>Ток</th><th>Из сети</th><th>Тепло</th><th>Остаток в пик</th><th>Остаток 10 кВт</th><th>Что проверить</th></tr></thead><tbody>"+
+  fs.map(function(f){var P=powerAt(f,S.tout,tw),A=P*1000/Math.max(120,S.v),Q=P*copAt(S.tout,tw),l5=5-P-S.other,l10=10-P-S.other;
+   var lab=f+" Гц"+(meas[f]?" ●":"")+(f===54?" · сейчас P88":"")+(f===fmax?" · максимум":"");
+   return '<tr class="'+(meas[f]?"hl":"")+(f===cur?" cur":"")+'"><td class="num lead-cell" data-l="Гц">'+lab+'</td><td class="num" data-l="Ток">'+n(A,1)+' А</td><td class="num" data-l="Из сети">'+n(P,2)+
+    ' кВт</td><td class="num" data-l="Тепло">'+n(Q,1)+' кВт</td><td class="num '+(l5<0?"bad":"okc")+'" data-l="Остаток в пик">'+(l5<0?"перебор "+n(-l5,1):n(l5,2))+
+    '</td><td class="num '+(l10<0?"bad":"okc")+'" data-l="Остаток 10 кВт">'+(l10<0?"перебор "+n(-l10,1):n(l10,2))+'</td><td class="wrap" data-l="Что проверить">'+(STEPS[f]||"")+"</td></tr>";}).join("")+"</tbody>";}
+function drawFit(){
+ if(!fChart)return;
+ var pts=J.filter(function(r){return r.a>0&&r.f>0;}).map(function(r){return[r.f,r.a];}),line=[];
+ for(var f=20;f<=120;f+=2)line.push([f,clamp(FIT.a*f+FIT.b,.1,8)*1000/230]);
+ fChart.opt.series=keepHidden(fChart.opt.series,[{name:"Модель при 230 В",c:"#a3e635",w:2.4,pts:line},
+  {name:"Ваши замеры",c:"#ff4fa3",type:"scatter",r:6,pts:pts},
+  {name:"Паспорт 35 А",c:"#ff5c5c",dash:[7,5],w:1.6,pts:[[20,35],[120,35]]},
+  {name:"Пик 5 кВт ≈ 22 А",c:"#ffb020",dash:[3,4],w:1.6,pts:[[20,21.7],[120,21.7]]}]);
+ fChart.opt.y.max=Math.max(40,Math.ceil(Math.max.apply(null,pts.map(function(p){return p[1];}).concat([36]))*1.1));
+ legend("fLegend",fChart);fChart.draw();
+ $("#fitCap").innerHTML="P = "+n(FIT.a,4)+" × Гц − "+n(-FIT.b,2)+" кВт · ≈ "+n(FIT.a*1000/230,2)+" А на Гц · точек: "+FIT.n+(FIT.n>2?" · R² "+n(FIT.r2,3):"")+' <span class="badge b-meas">замер</span>';}
+
+/* =====================================================================
+   СУТКИ
+   ===================================================================== */
+var dChart,dayRes=null,dayPos=0;
+function renderDayStatic(){
+ $("#limTable").innerHTML="<thead><tr><th>Время</th><th>Лимит</th><th>Ток</th><th>Что делать</th></tr></thead><tbody>"+LIMROWS.map(function(r){
+  return '<tr><td class="num lead-cell" data-l="Время">'+r[0]+'</td><td class="num '+(r[1]===5?"bad":"okc")+'" data-l="Лимит">'+r[1]+' кВт</td><td class="num" data-l="Ток">'+r[2]+'</td><td class="wrap" data-l="Что делать">'+r[3]+"</td></tr>";}).join("")+"</tbody>";
+ $("#profTable").innerHTML="<thead><tr><th>Время</th><th>Добавка</th><th>Что это</th></tr></thead><tbody>"+PROF.map(function(r){
+  return '<tr><td class="num lead-cell" data-l="Время">'+r[0]+'</td><td class="num" data-l="Добавка">'+r[1]+'</td><td data-l="Что это">'+r[2]+"</td></tr>";}).join("")+"</tbody>";
+ $("#dayPresets").innerHTML=DAY_PRESETS.map(function(p,i){return '<button type="button" class="chip" data-p="'+i+'">'+p[0]+"</button>";}).join("");
+ $$("#dayPresets .chip").forEach(function(b){b.onclick=function(){var p=DAY_PRESETS[+b.getAttribute("data-p")];for(var k in p[1])D[k]=p[1][k];
+  syncCtls($("#sutki"));runDay();save();toast("Сценарий: "+p[0],"ok");};});}
+function runDay(){
+ refit();
+ $("#w_c_D_tw").classList.toggle("off",!!D.curve);$("#w_c_D_dhwHour").classList.toggle("off",!D.dhw);
+ dayRes=simulate(D);var rows=dayRes.rows;dayPos=clamp(dayPos,0,rows.length-1);$("#dScrub").max=rows.length-1;
+ var bands=[],inB=false,st=0;
+ rows.forEach(function(r){var p=isPeak(r.h);if(p&&!inB){inB=true;st=r.rel;}if(!p&&inB){inB=false;bands.push({a:st,b:r.rel});}});if(inB)bands.push({a:st,b:24});
+ dChart.opt.series=keepHidden(dChart.opt.series,[
+  {name:"Лимит, кВт",c:"#4c8dff",type:"step",w:2,pts:rows.map(function(r){return[r.rel,r.lim];})},
+  {name:"Насос, кВт",c:"#22d3ee",type:"area",w:2.2,tipD:2,pts:rows.map(function(r){return[r.rel,r.P];})},
+  {name:"Насос + быт, кВт",c:"#a3e635",dash:[5,4],w:1.6,tipD:2,pts:rows.map(function(r){return[r.rel,r.tot];})},
+  {name:"Дом, °C",c:"#ff9f1c",ax:1,w:2.8,pts:rows.map(function(r){return[r.rel,r.Tin];})},
+  {name:"Подача, °C",c:"#ff4fa3",ax:1,w:1.8,dash:[6,4],pts:rows.map(function(r){return[r.rel,r.Tw];})}]);
+ dChart.opt.bands=bands;dChart.opt.x.fmt=function(v){return hm(D.start+v);};
+ dChart.opt.y.max=Math.max(11,Math.ceil(Math.max.apply(null,rows.map(function(r){return Math.max(r.tot,r.lim);}))+1));
+ legend("dLegend",dChart);
+ var R=dayRes,e=economy(R.energy);
+ $("#dSum").innerHTML=kpi("Дом мин / макс",n(R.minTin,1)+" / "+n(R.maxTin,1),"°C",R.minTin<20?"bad":"acid")+
+  kpi("Ниже +22 °C",n(R.below,1),"ч",R.below>2?"bad":"acid")+kpi("Превышение лимита",n(R.viol,1),"ч",R.viol>.05?"bad":"ok")+
+  kpi("Насос за сутки",n(R.energy,1),"кВт·ч","")+kpi("Стоимость суток",n(e.day,0),"сом","hot")+
+  kpi("Батарея отдала",n(R.essUsed,1),"кВт·ч",R.essUsed>0?"acid":"");
+ dayRead();updateTariff();}
+function dayRead(){
+ if(!dayRes)return;var r=dayRes.rows[clamp(dayPos,0,dayRes.rows.length-1)];
+ $("#dTime").textContent=hm(r.h);$("#dScrub").value=dayPos;
+ $("#dMode").textContent=(r.mode==="dhw"?"Греет бойлер ГВС":r.mode==="def"?"Оттайка испарителя":r.f>0?"Отопление, "+n(r.f,0)+" Гц":"Пауза — вода у уставки")+" · "+(isPeak(r.h)?"пик 5 кВт":"окно 10 кВт");
+ $("#dRead").innerHTML=kpi("Насос",n(r.P,2),"кВт","hot")+kpi("Тепло",n(r.Q,1),"кВт","hot")+
+  kpi("Дом всего",n(r.tot,2),"кВт",r.over>0?"bad":"acid")+kpi("Свободно",n(r.lim-r.tot,2),"кВт",r.over>0?"bad":"")+
+  kpi("В доме",n(r.Tin,1),"°C",r.Tin<21?"bad":"hot")+kpi("Подача / уставка",n(r.Tw,0)+" / "+n(r.setp,0),"°C","mag");
+ dChart.opt.marks=[{x:r.rel,c:"#ffffff",t:hm(r.h)}];dChart.draw();}
+
+/* =====================================================================
+   ПАСПОРТ
+   ===================================================================== */
+var METRICS=[["kw","кВт из сети"],["a","Ток, А"],["cop","COP"],["heat","Тепло, кВт"]],MX={m:"kw",node:null},mChart;
+var WCOL=["#22d3ee","#4c8dff","#a3e635","#ff9f1c","#ff4fa3"];
+function mval(i,j,m){return m==="kw"?MAN.kw[i][j]:m==="a"?MAN.a[i][j]:m==="cop"?MAN.cop[i][j]:MAN.kw[i][j]*MAN.cop[i][j];}
+function mname(){for(var i=0;i<METRICS.length;i++)if(METRICS[i][0]===MX.m)return METRICS[i][1];return "";}
+function renderMatrix(){
+ var m=MX.m,vals=[],i,j;for(i=0;i<5;i++)for(j=0;j<5;j++)vals.push(mval(i,j,m));
+ var mn=Math.min.apply(null,vals),mx=Math.max.apply(null,vals);
+ var head="<thead><tr><th>улица \\ вода</th>"+MAN.w.map(function(w){return "<th>"+w+" °C"+(w===50?"<i>расчёт</i>":"")+"</th>";}).join("")+"</tr></thead>";
+ var body="<tbody>"+MAN.t.map(function(t,a){return "<tr><td class='rh'>"+(t>0?"+":"")+n(t,0)+" °C</td>"+MAN.w.map(function(w,b){
+  var v=mval(a,b,m),p=(v-mn)/Math.max(1e-6,mx-mn),col;
+  if(m==="cop"||m==="heat")col="rgb("+Math.round(lerp(255,163,p))+","+Math.round(lerp(122,230,p))+","+Math.round(lerp(64,53,p))+")";
+  else col="rgb("+Math.round(lerp(125,255,p))+","+Math.round(lerp(211,107,p))+","+Math.round(lerp(252,53,p))+")";
+  return '<td style="background:'+col+'" data-i="'+a+'" data-j="'+b+'" title="улица '+t+' °C, вода '+w+' °C">'+n(v,m==="cop"?2:1)+"</td>";}).join("")+"</tr>";}).join("")+"</tbody>";
+ $("#matrix").innerHTML=head+body;
+ $("#mxTitle").textContent="Матрица · "+mname();$("#mxChTitle").textContent="График · "+mname();
+ $("#mxNote").innerHTML=m==="cop"?"Зелёное — выгодно, оранжевое — почти электрокотёл. При 60–65 °C в мороз COP падает до 1,1–1,4.":
+  m==="a"?"Ток дан для 230 В. При 60–65 °C в мороз насос берёт 33–37 А — упирается в свои 35 А.":
+  m==="heat"?"Тепло = кВт × COP. Номинал +7 / 55 °C: 6,0 × 3,02 = 18,1 кВт — сходится с паспортными 18,0 кВт.":
+  "Особенность таблицы инструкции: при −10 °C потребление чуть выше, чем при −20 °C (на −20 агрегат уже ограничен).";
+ $$("#matrix td[data-i]").forEach(function(td){
+  td.onmouseenter=function(){MX.node=[+td.getAttribute("data-i"),+td.getAttribute("data-j")];drawMatrixChart();};
+  td.onmouseleave=function(){MX.node=null;drawMatrixChart();};
+  td.onclick=function(){S.tout=MAN.t[+td.getAttribute("data-i")];S.tw=MAN.w[+td.getAttribute("data-j")];S.curve=0;S.dhw=false;
+   syncCtls($("#pultCtl"));renderCurvePick();updatePult();save();toast("Калькулятор: улица "+S.tout+" °C, подача "+S.tw+" °C","ok",{label:"Открыть",fn:function(){$("#pult").scrollIntoView();}});};});}
+function mxHi(i,j){$$("#matrix td[data-i]").forEach(function(td){td.classList.toggle("hi",+td.getAttribute("data-i")===i&&+td.getAttribute("data-j")===j);});}
+function drawMatrixChart(){
+ if(!mChart)return;var m=MX.m,tw=pultWater();
+ var s=MAN.w.map(function(w,j){return{name:w+" °C"+(w===50?" (расчёт)":""),c:WCOL[j],dash:j===1?[6,4]:[],dots:true,r:3.2,pts:MAN.t.map(function(t,i){return[t,mval(i,j,m)];})};});
+ var P=powerAt(effFreq(),S.tout,tw),cur=m==="kw"?P:m==="a"?P*1000/Math.max(120,S.v):m==="cop"?copAt(S.tout,tw):P*copAt(S.tout,tw);
+ s.push({name:"Калькулятор",c:"#ffffff",type:"scatter",r:6,pts:[[clamp(S.tout,-22,9),cur]],noTip:true});
+ if(MX.node)s.push({name:"Узел",c:"#ffffff",type:"scatter",r:9,pts:[[MAN.t[MX.node[0]],mval(MX.node[0],MX.node[1],m)]],noTip:true,noLegend:true});
+ mChart.opt.series=keepHidden(mChart.opt.series,s);
+ var vals=[];for(var i=0;i<5;i++)for(var j=0;j<5;j++)vals.push(mval(i,j,m));
+ mChart.opt.y.min=Math.max(0,Math.floor(Math.min.apply(null,vals)*.85));mChart.opt.y.max=Math.ceil(Math.max.apply(null,vals)*1.1);
+ mChart.opt.y.d=m==="cop"?1:0;mChart.opt.tipD=m==="cop"?2:1;mChart.opt.y.label=mname();
+ legend("mLegend",mChart);mChart.draw();}
+
+/* =====================================================================
+   КРИВЫЕ
+   ===================================================================== */
+var cChart;
+function renderCurveStatic(){
+ $("#curveTable").innerHTML="<thead><tr><th>Улица</th><th>HH1</th><th>HH2</th><th>HH5</th></tr></thead><tbody>"+
+  CT.slice().reverse().map(function(t,ri){var i=CT.length-1-ri;return "<tr><td class='num'>"+(t>0?"+":"")+n(t,0)+" °C</td><td class='num'>"+CUR[1].v[i]+"</td><td class='num'>"+CUR[2].v[i]+"</td><td class='num'>"+CUR[5].v[i]+"</td></tr>";}).join("")+"</tbody>";}
+function renderCurvePick(){
+ $("#curvePick").innerHTML=[[0,"Ручная"],[5,"HH5"],[2,"HH2"],[1,"HH1"]].map(function(x){return '<button type="button" class="chip'+(S.curve===x[0]?" on":"")+'" data-c="'+x[0]+'">'+x[1]+"</button>";}).join("");
+ $$("#curvePick .chip").forEach(function(b){b.onclick=function(){S.curve=+b.getAttribute("data-c");S.dhw=false;syncCtls($("#pultCtl"));renderCurvePick();updatePult();save();};});}
+function drawCurve(){
+ if(!cChart)return;
+ var s=[1,2,5].map(function(id){return{name:CUR[id].n+" ("+CUR[id].r+")",c:CUR[id].c,dots:true,r:3,w:S.curve===id?3.4:2,pts:CT.map(function(t,j){return[t,CUR[id].v[j]];})};});
+ s.push({name:"Ручная уставка",c:"#ff4fa3",dash:[7,5],pts:[[-25,S.tw],[20,S.tw]]});
+ cChart.opt.series=keepHidden(cChart.opt.series,s);cChart.opt.marks=[{x:S.tout,c:"#ffffff",t:n(S.tout,0)+"°"}];
+ legend("cLegend",cChart);cChart.draw();}
+function renderCurveNow(){
+ var tw=pultWater();
+ $("#curveCap").textContent="Улица "+n(S.tout,0)+" °C · сейчас "+(S.curve?CUR[S.curve].n:"ручная уставка "+S.tw+" °C");
+ $("#curveNow").innerHTML=[1,2,5].map(function(id){var t=curveTemp(id,S.tout);return kpi(CUR[id].n,n(t,1),"°C",S.curve===id?"hot":"","COP "+n(copAt(S.tout,t),2));}).join("")+
+  kpi("Калькулятор",n(tw,1),"°C","mag","COP "+n(copAt(S.tout,tw),2));}
+
+/* =====================================================================
+   ЖУРНАЛ
+   ===================================================================== */
+var jq="";
+function parseHM(t){if(!t)return null;var p=String(t).split(":");var h=parseInt(p[0],10)+(parseInt(p[1]||"0",10)/60);return isNaN(h)?null:h;}
+function jcalc(r){var kw=(r.a>0&&r.v>0)?r.a*r.v/1000:null,hh=parseHM(r.time),lim=hh===null?null:limitAt(hh);
+ return{kw:kw,lim:lim,left:(kw!==null&&lim!==null)?lim-kw:null};}
+function fmtDate(d){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d||"");return m?m[3]+"."+m[2]+"."+m[1]:(d||"—");}
+function renderJ(){
+ var q=jq.toLowerCase(),rows=J.filter(function(r){if(!q)return true;
+  return (fmtDate(r.date)+" "+(r.time||"")+" "+(r.note||"")+" "+r.f+" "+r.a+" "+r.tout).toLowerCase().indexOf(q)>=0;});
+ var H=["Дата","Улица","Гц","Ток","Напр.","Мощность","Остаток","Вент.","Уставки от./ГВС","EEV","Примечание"];
+ $("#jTable").innerHTML="<thead><tr>"+H.map(function(h){return "<th>"+h+"</th>";}).join("")+"</tr></thead><tbody>"+(rows.map(function(r){var c=jcalc(r);
+  function td(l,v,cls){return '<td class="'+(cls||"num")+'" data-l="'+l+'">'+v+"</td>";}
+  return '<tr data-id="'+esc(r.id)+'" tabindex="0">'+td("Дата",esc(fmtDate(r.date))+(r.time?" · "+esc(r.time):""),"num lead-cell")+
+   td("Улица",r.tout===null?"":n(r.tout,0)+" °C")+td("Компрессор",r.f?n(r.f,0)+" Гц":"")+
+   td("Ток",r.a?n(r.a,1)+" А":"",r.a>35?"num bad":"num")+td("Напряжение",r.v?n(r.v,0)+" В":"",r.v&&r.v<190?"num bad":"num")+
+   td("Мощность",c.kw!==null?n(c.kw,2)+" кВт":"")+td("Остаток лимита",c.left!==null?n(c.left,2)+" из "+c.lim:"",c.left!==null&&c.left<1?"num bad":"num")+
+   td("Вентилятор",r.fan?n(r.fan,0)+" Гц":"")+td("Уставки от. / ГВС",(r.sh||r.dhw)?(r.sh?n(r.sh,0):"—")+" / "+(r.dhw?n(r.dhw,0):"—")+" °C":"")+
+   td("EEV",(r.eev!==null&&r.eev!==undefined)?n(r.eev,0)+" P":"",r.eev>480||r.eev<0?"num bad":"num")+
+   td("Примечание",esc(r.note||""),"nt")+"</tr>";}).join("")||'<tr><td colspan="11" style="padding:22px;text-align:center">Ничего не найдено</td></tr>')+"</tbody>";
+ $$("#jTable tbody tr[data-id]").forEach(function(tr){tr.onclick=function(){openEditor(tr.getAttribute("data-id"));};
+  tr.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();openEditor(tr.getAttribute("data-id"));}};});
+ var wa=J.filter(function(r){return r.a>0&&r.v>0;}),maxA=wa.length?Math.max.apply(null,wa.map(function(r){return r.a;})):0;
+ var an=J.filter(function(r){var c=jcalc(r);return r.eev>480||(c.left!==null&&c.left<1)||r.a>35;}).length;
+ $("#jStats").innerHTML=kpi("Записей",J.length,"","")+kpi("С током",wa.length,"","acid")+kpi("Макс. ток",n(maxA,1),"А","hot")+
+  kpi("Модель",n(FIT.a*1000/230,2),"А/Гц","acid")+kpi("Требуют внимания",an,"",an?"bad":"ok");}
+function openEditor(id){
+ var isNew=!id,r=null;
+ if(isNew)r={id:uid(),date:new Date().toISOString().slice(0,10),time:hm(nowHour()),tout:S.tout,f:null,a:null,v:null,fan:null,sh:null,dhw:null,eev:null,note:""};
+ else J.forEach(function(x){if(x.id===id)r=x;});
+ if(!r)return;
+ var F=[["date","Дата","date"],["time","Время","time"],["tout","Улица, °C","number"],["f","Компрессор, Гц (№1)","number"],["a","Ток, А (№28)","number"],["v","Напряжение, В (№27)","number"],
+  ["fan","Вентилятор, Гц","number"],["eev","EEV, шаги","number"],["sh","Уставка отопления, °C","number"],["dhw","Уставка ГВС, °C","number"]];
+ var dr=$("#drawer");
+ dr.innerHTML='<div class="sh" style="margin-bottom:12px"><h3 id="dTitle">'+(isNew?"Новый замер":"Замер")+'</h3><button type="button" class="btn sm ghost" id="dClose" aria-label="Закрыть">✕</button></div>'+
+  '<div class="form">'+F.map(function(f){var v=r[f[0]];return '<label><span>'+f[1]+'</span><input type="'+f[2]+'"'+(f[2]==="number"?' inputmode="decimal" step="any"':"")+' data-f="'+f[0]+'" value="'+(v===null||v===undefined?"":esc(v))+'"></label>';}).join("")+
+  '<label class="full"><span>Примечание</span><input type="text" data-f="note" value="'+esc(r.note||"")+'"></label></div>'+
+  '<div class="kpis mt" id="dCalc"></div>'+
+  '<div class="btns mt"><button type="button" class="btn pri" id="dSave">Сохранить</button>'+(isNew?'<button type="button" class="btn ghost" id="dCancel">Отмена</button>':'<button type="button" class="btn danger" id="dDel">Удалить</button>')+"</div>"+
+  '<div class="note">Пустое поле — значение не снималось. Замеры с током и напряжением уточняют модель во всей шпаргалке.</div>';
+ function read(){var o={};$$("#drawer input[data-f]").forEach(function(inp){var k=inp.getAttribute("data-f"),v=inp.value;
+  if(k==="note"||k==="date"||k==="time")o[k]=v;else{var p=parseFloat(String(v).replace(",","."));o[k]=isNaN(p)?null:p;}});return o;}
+ function calc(){var o=read(),c=jcalc(o),f=o.f;
+  $("#dCalc").innerHTML=kpi("Мощность",c.kw!==null?n(c.kw,2):"—","кВт","hot")+kpi("Остаток лимита",c.left!==null?n(c.left,2):"—","кВт",c.left!==null&&c.left<1?"bad":"acid")+
+   kpi("Модель на "+(f?n(f,0):"—")+" Гц",f?n(powerAt(f,o.tout===null?-7:o.tout,o.sh||55)*1000/(o.v||230),1):"—","А","")+(o.eev>480?kpi("EEV","вне 0–480","","bad"):"");}
+ dr.addEventListener("input",calc);calc();
+ dr.classList.add("open");$("#scrim").classList.add("on");document.body.style.overflow="hidden";
+ setTimeout(function(){var first=$("#drawer input[data-f='f']");if(first&&!("ontouchstart" in window))first.focus();},60);
+ $("#dClose").onclick=closeDrawer;if($("#dCancel"))$("#dCancel").onclick=closeDrawer;
+ $("#dSave").onclick=function(){var o=read();for(var k in o)r[k]=o[k];if(!r.date)r.date=new Date().toISOString().slice(0,10);
+  if(isNew)J.push(r);closeDrawer();afterJ();toast(isNew?"Замер добавлен":"Замер обновлён","ok");};
+ if($("#dDel"))$("#dDel").onclick=function(){closeDrawer();delRow(r.id);};}
+function closeDrawer(){var dr=$("#drawer");if(!dr.classList.contains("open"))return;dr.classList.remove("open");$("#scrim").classList.remove("on");document.body.style.overflow="";
+ var c=dr.cloneNode(true);dr.parentNode.replaceChild(c,dr);setTimeout(function(){if(!c.classList.contains("open"))c.innerHTML="";},320);}
+function delRow(id){var idx=-1,row=null;J.forEach(function(r,i){if(r.id===id){idx=i;row=r;}});if(!row)return;
+ J.splice(idx,1);afterJ();toast("Замер удалён","bad",{label:"Отменить",fn:function(){J.splice(clamp(idx,0,J.length),0,row);afterJ();}});}
+function afterJ(){saveNow();refit();renderJ();updatePult();runDay();}
+var CSVH=["Дата","Время","Улица °C","Гц","А","В","Вент Гц","Уставка от. °C","Уставка ГВС °C","EEV","Примечание","кВт","Лимит","Остаток"];
+function csvText(){return "﻿"+CSVH.join(";")+"\n"+J.map(function(r){var c=jcalc(r);
+ return [fmtDate(r.date),r.time,r.tout,r.f,r.a,r.v,r.fan,r.sh,r.dhw,r.eev,(r.note||"").replace(/[;\n\r]/g,","),c.kw===null?"":n(c.kw,2),c.lim===null?"":c.lim,c.left===null?"":n(c.left,2)]
+  .map(function(x){return x===null||x===undefined?"":String(x).replace(".",",");}).join(";");}).join("\n");}
+var ALIASES={date:["дата"],time:["время"],tout:["улица","улица c","на улице","на улице c"],f:["гц","компрессор","компрессор гц"],a:["а","ток","ток а"],
+ v:["в","напряжение","напряжение в"],fan:["вент гц","вентилятор","вентилятор гц"],sh:["уставка от","уставка от c","установка от","уставка отопления","уставка отопления c"],
+ dhw:["уставка гвс","уставка гвс c","установка гвс"],eev:["eev","eev шаги"],note:["примечание"]};
+function normH(s){return String(s||"").toLowerCase().replace(/°/g,"").replace(/[,.]/g," ").replace(/\s+/g," ").trim();}
+function importCsv(text){
+ var lines=String(text).replace(/^﻿/,"").split(/\r?\n/).filter(function(l){return l.trim();});if(lines.length<2)return 0;
+ var sep=lines[0].indexOf(";")>=0?";":",",head=lines[0].split(sep).map(normH),idx={};
+ Object.keys(ALIASES).forEach(function(k){for(var i=0;i<head.length;i++)if(ALIASES[k].indexOf(head[i])>=0){idx[k]=i;break;}});
+ if(idx.f===undefined&&idx.a===undefined)return -1;
+ var num=function(x){if(x===undefined||x===null)return null;var v=parseFloat(String(x).replace(",",".").replace("−","-"));return isNaN(v)?null:v;},added=0;
+ lines.slice(1).forEach(function(l){var p=l.split(sep);function g(k){return idx[k]===undefined?undefined:p[idx[k]];}
+  var d=String(g("date")||"").trim(),m=/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(d);if(m)d=m[3]+"-"+("0"+m[2]).slice(-2)+"-"+("0"+m[1]).slice(-2);
+  var r={id:uid(),date:d,time:String(g("time")||"").trim(),tout:num(g("tout")),f:num(g("f")),a:num(g("a")),v:num(g("v")),fan:num(g("fan")),sh:num(g("sh")),dhw:num(g("dhw")),eev:num(g("eev")),note:String(g("note")||"").trim()};
+  if(r.f===null&&r.a===null&&r.tout===null)return;J.push(r);added++;});
+ return added;}
+
+/* =====================================================================
+   ТАРИФ
+   ===================================================================== */
+function updateTariff(){
+ $$("#tarif [data-t]").forEach(function(el){var k=el.getAttribute("data-t");if(document.activeElement!==el)el.value=T[k];});
+ var mi=$('#tarif [data-t="kwh"]');if(mi)mi.parentNode.style.opacity=T.src==="manual"?"1":".5";
+ var perDay=pumpKwhDay(),e=economy(perDay),months=T.days/30,season=e.cost*months;
+ var heat=e.month*T.scop,boiler=tierCost(T.base+heat)-tierCost(T.base),save=(boiler-e.cost)*months;
+ $("#tCap").textContent=T.src==="model"?"Расход — из модели суток при "+n(D.tout,0)+" °C, как будто так весь сезон. Для среднего сезона задайте в модели среднюю зимнюю температуру или расход вручную (счётчик №30).":"Расход насоса задан вручную";
+ $("#tOut").innerHTML=kpi("Насос в сутки",n(perDay,1),"кВт·ч","")+kpi("Цена его кВт·ч",n(e.eff,2),"сом","hot",e.total>T.norm?"сверх нормы":"в пределах нормы")+
+  kpi("Сутки",n(e.day,0),"сом","hot")+kpi("Месяц",n(e.cost,0),"сом","mag",n(e.month,0)+" кВт·ч")+
+  kpi("Сезон ("+n(T.days,0)+" дн.)",n(season,0),"сом","bad")+kpi("Электрокотёл, сезон",n(boiler*months,0),"сом","warn","то же тепло, COP 1")+
+  kpi("Экономия за сезон",n(save,0),"сом","ok")+kpi("Расход дома",n(e.total,0),"кВт·ч/мес",e.total>T.norm?"warn":"ok","норма "+n(T.norm,0));
+ var price=e.eff,el=C.liters*C.dt*.001163,grid=el/C.cop,mins=el/C.q*60;
+ $("#dhwOut").innerHTML=kpi("Тепло",n(el,2),"кВт·ч","hot")+kpi("Из сети",n(grid,2),"кВт·ч","")+kpi("Время",n(mins,0),"мин",mins>60?"warn":"acid")+kpi("Цена нагрева",n(grid*price,1),"сом","mag");}
+function bindTariff(){
+ function on(e){var el=e.target,k=el.getAttribute("data-t");if(!k)return;
+  if(k==="src")T.src=el.value;else{var v=parseFloat(String(el.value).replace(",","."));if(isNaN(v)||v<0)return;T[k]=v;}
+  save();later("pult",updatePult);}
+ $("#tarif").addEventListener("input",on);$("#tarif").addEventListener("change",on);}
+
+/* =====================================================================
+   СПРАВОЧНИКИ
+   ===================================================================== */
+function renderParams(q){q=(q||"").toLowerCase();
+ var rows=PRM.filter(function(p){return !q||p.join(" ").toLowerCase().indexOf(q)>=0;});
+ $("#pTable").innerHTML="<thead><tr><th>Код</th><th>Что это</th><th>По умолчанию</th><th>Комментарий</th></tr></thead><tbody>"+(rows.map(function(p){
+  return '<tr><td class="num lead-cell" data-l="Код" style="color:var(--frost);font-weight:700">'+esc(p[0])+'</td><td class="wrap" data-l="Что это">'+esc(p[1])+'</td><td class="num" data-l="По умолчанию">'+esc(p[2])+'</td><td class="wrap" data-l="Комментарий">'+esc(p[3])+"</td></tr>";}).join("")||
+  '<tr><td colspan="4" style="padding:18px;text-align:center">Ничего не найдено</td></tr>')+"</tbody>";}
+var eCat="all";
+function renderErr(){var q=($("#eSearch").value||"").toLowerCase();
+ var rows=ERR.filter(function(e){return (eCat==="all"||e[3]===eCat)&&(!q||(e[0]+" "+e[1]+" "+e[2]).toLowerCase().indexOf(q)>=0);});
+ var cn={};ECATS.forEach(function(c){cn[c[0]]=c[1];});
+ $("#eList").innerHTML=rows.map(function(e){return '<div class="err"><div class="c">'+esc(e[0])+"<small>"+cn[e[3]]+'</small></div><div class="t">'+esc(e[1])+'</div><div class="a">'+esc(e[2])+"</div></div>";}).join("")||'<p style="color:var(--mute)">Ничего не найдено — попробуйте код без буквы или другое слово.</p>';
+ $("#eCats").innerHTML=ECATS.map(function(c){return '<button type="button" class="chip'+(eCat===c[0]?" on":"")+'" data-c="'+c[0]+'">'+c[1]+"</button>";}).join("");
+ $$("#eCats .chip").forEach(function(b){b.onclick=function(){eCat=b.getAttribute("data-c");renderErr();};});}
+function renderStatic(){
+ $("#rules").innerHTML=RULES.map(function(r){return "<li><span>"+r+"</span></li>";}).join("");
+ $("#readTips").innerHTML=READ_TIPS.map(function(r){return "<li><span>"+r+"</span></li>";}).join("");
+ $("#capTips").innerHTML=CAP_TIPS.map(function(r){return "<li><span>"+r+"</span></li>";}).join("");
+ $("#safety").innerHTML=SAFETY.map(function(r){return "<li><span>"+r+"</span></li>";}).join("");
+ $("#hydro").innerHTML=HYDRO.map(function(h){return kv(h[0],h[1]);}).join("");
+ $("#elec").innerHTML=ELEC.map(function(h){return kv(h[0],h[1]);}).join("");
+ $("#pcTable").innerHTML="<thead><tr><th>Код</th><th>Что случилось</th></tr></thead><tbody>"+PC.map(function(p){return "<tr><td class='num' style='color:var(--warn);font-weight:700'>"+esc(p[0])+"</td><td>"+esc(p[1])+"</td></tr>";}).join("")+"</tbody>";
+ renderTodo();}
+function renderTodo(){
+ $("#todo").innerHTML=TODOS.map(function(t,i){return '<button type="button" class="ti'+(TD[i]?" done":"")+'" data-i="'+i+'" aria-pressed="'+(TD[i]?"true":"false")+'"><span class="bx">✓</span><span><span class="per">'+esc(t[0])+'</span><span class="tx">'+esc(t[1])+"</span></span></button>";}).join("");
+ $$("#todo .ti").forEach(function(b){b.onclick=function(){var i=b.getAttribute("data-i");TD[i]=!TD[i];renderTodo();save();};});}
+
+/* =====================================================================
+   КАРКАС: навигация, размеры, резервные копии
+   ===================================================================== */
+function setHdr(){document.documentElement.style.setProperty("--hdr",$(".hdr").offsetHeight+"px");}
+function navInit(){
+ var links=$$("#nav a"),nav=$("#nav");
+ if(!("IntersectionObserver" in window))return;
+ var io=new IntersectionObserver(function(en){en.forEach(function(e){if(!e.isIntersecting)return;var id=e.target.id;
+  links.forEach(function(a){var on=a.getAttribute("href")==="#"+id;a.classList.toggle("on",on);
+   if(on){var x=a.offsetLeft-nav.clientWidth/2+a.offsetWidth/2;if(nav.scrollTo)try{nav.scrollTo({left:x,behavior:"smooth"});}catch(err){nav.scrollLeft=x;}else nav.scrollLeft=x;}});});},
+  {rootMargin:"-35% 0px -60% 0px"});
+ $$("main section").forEach(function(s){io.observe(s);});}
+var rzT=null;
+function onResize(){clearTimeout(rzT);rzT=setTimeout(function(){setHdr();CHARTS.forEach(function(c){c.size();c.draw();});},120);}
+function backup(){download("micoe-r290-backup.json",JSON.stringify({app:"micoe-r290",v:2,saved:new Date().toISOString(),S:S,D:D,T:T,C:C,J:J,TD:TD},null,1),"application/json");toast("Резервная копия сохранена","ok");}
+function restore(text){var o=JSON.parse(text);
+ if(!o||typeof o!=="object")throw new Error("bad");
+ if(o.S)S=merge(SDEF,o.S);if(o.D)D=merge(DDEF,o.D);if(o.T)T=merge(TDEF,o.T);if(o.C)C=merge(CDEF,o.C);if(o.TD)TD=o.TD;
+ if(o.J&&o.J.length)J=o.J.map(normRow);
+ saveNow();syncCtls(document.body);renderCurvePick();renderTodo();afterJ();}
+
+/* =====================================================================
+   СТАРТ
+   ===================================================================== */
+function boot(){
+ loadState();refit();
+ $("#storeInfo").textContent=store.ok?"Хранятся только на этом устройстве, в браузере. Делайте резервную копию перед очисткой браузера.":"Браузер запретил хранилище — данные живут до закрытия вкладки. Сохраните резервную копию.";
+ renderStatic();renderDayStatic();renderCurveStatic();
+ $("#pultCtl").innerHTML=PULT_CTL.map(function(c){return ctlHTML(c,"S");}).join("");bindCtls($("#pultCtl"));
+ $("#dayCtl").innerHTML=DAY_CTL.map(function(c){return ctlHTML(c,"D");}).join("");
+ $("#dayAdv").innerHTML=DAY_ADV.map(function(c){return ctlHTML(c,"D");}).join("");bindCtls($("#sutki"));
+ $("#dhwCtl").innerHTML=DHW_CTL.map(function(c){return ctlHTML(c,"C");}).join("");bindCtls($("#dhwCtl"));
+ bindTariff();
+ $("#pultPresets").innerHTML=PULT_PRESETS.map(function(p,i){return '<button type="button" class="chip" data-p="'+i+'">'+p[0]+"</button>";}).join("");
+ $$("#pultPresets .chip").forEach(function(b){b.onclick=function(){PULT_PRESETS[+b.getAttribute("data-p")][1]();syncCtls($("#pultCtl"));renderCurvePick();updatePult();save();};});
+ $("#mxMetric").innerHTML=METRICS.map(function(m){return '<button type="button" data-m="'+m[0]+'"'+(MX.m===m[0]?' class="on"':"")+">"+m[1]+"</button>";}).join("");
+ $$("#mxMetric button").forEach(function(b){b.onclick=function(){MX.m=b.getAttribute("data-m");$$("#mxMetric button").forEach(function(x){x.classList.toggle("on",x===b);});renderMatrix();drawMatrixChart();};});
+
+ fChart=new Chart("fChart",{x:{min:20,max:120,ticks:5,unit:" Гц"},y:{min:0,max:40,label:"А"},series:[]});
+ dChart=new Chart("dChart",{x:{min:0,max:24,ticks:8},y:{min:0,max:12,label:"кВт"},y2:{min:0,max:60},series:[],tipD:1});
+ mChart=new Chart("mChart",{x:{min:-22,max:9,ticks:6,unit:" °C"},y:{min:0,max:10},series:[],
+  onHover:function(x,y){var bi=-1,bj=-1,bd=1e9;MAN.t.forEach(function(t,i){MAN.w.forEach(function(w,j){var dx=mChart.X(t)-mChart.X(x),dy=mChart.Y(mval(i,j,MX.m))-y,d=dx*dx+dy*dy;if(d<bd){bd=d;bi=i;bj=j;}});});mxHi(bd<2500?bi:-1,bd<2500?bj:-1);},
+  onLeave:function(){mxHi(-1,-1);}});
+ cChart=new Chart("cChart",{x:{min:-25,max:20,ticks:9,unit:" °C"},y:{min:35,max:60,label:"вода, °C"},series:[],tipD:1});
+
+ renderMatrix();renderCurvePick();renderJ();renderParams("");renderErr();
+ $("#pSearch").addEventListener("input",function(){renderParams(this.value);});
+ $("#eSearch").addEventListener("input",renderErr);
+ $("#dScrub").addEventListener("input",function(){dayPos=+this.value;dayRead();});
+ $("#jSearch").addEventListener("input",function(){jq=this.value;renderJ();});
+ $("#jAdd").onclick=function(){openEditor(null);};
+ $("#jCsv").onclick=function(){if(download("zhurnal-mmhp22d1.csv",csvText(),"text/csv;charset=utf-8"))toast("CSV сохранён (разделитель «;» — открывается в Excel)","ok");};
+ $("#jImpBtn").onclick=function(){$("#jImp").click();};
+ $("#jImp").onchange=function(){var f=this.files&&this.files[0];if(!f)return;var rd=new FileReader();
+  rd.onload=function(){var k=importCsv(rd.result);if(k>0){afterJ();toast("Импортировано строк: "+k,"ok");}else toast(k<0?"Не нашёл колонок «Гц» или «Ток» в заголовке":"В файле нет строк","bad");};
+  rd.readAsText(f,"utf-8");this.value="";};
+ $("#jReset").onclick=function(){if(!window.confirm("Заменить журнал исходными 5 строками из вашей таблицы? Текущие записи будут удалены."))return;
+  var old=J;J=clone(SEED);afterJ();toast("Журнал восстановлен","ok",{label:"Отменить",fn:function(){J=old;afterJ();}});};
+ $("#todoReset").onclick=function(){TD={};renderTodo();save();};
+ $("#scrim").onclick=closeDrawer;
+ $("#bkp").onclick=backup;$("#rst").onclick=function(){$("#rstFile").click();};
+ $("#rstFile").onchange=function(){var f=this.files&&this.files[0];if(!f)return;var rd=new FileReader();
+  rd.onload=function(){try{restore(String(rd.result));toast("Данные восстановлены","ok");}catch(e){toast("Файл не похож на резервную копию","bad");}};rd.readAsText(f);this.value="";};
+ $("#prn").onclick=function(){window.print();};
+ document.addEventListener("keydown",function(e){if(e.key==="Escape")closeDrawer();});
+ window.addEventListener("resize",onResize);window.addEventListener("orientationchange",onResize);
+ if(window.ResizeObserver){var ro=new ResizeObserver(onResize);$$(".chart").forEach(function(c){ro.observe(c);});}
+ window.addEventListener("pagehide",saveNow);
+ document.addEventListener("visibilitychange",function(){if(document.hidden)saveNow();else{renderNow();if(S.hourMode==="live")updatePult();}});
+ setHdr();navInit();
+ runDay();updatePult();
+ setInterval(function(){renderNow();if(S.hourMode==="live")later("pult",updatePult);},30000);
+ setTimeout(onResize,50);}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
+</script>
+</body>
+</html>
